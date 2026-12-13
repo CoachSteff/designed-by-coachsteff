@@ -6,6 +6,11 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+### Added
+
+- The README shows how an existing app swaps its copy of the tokens for a pinned release, and how to prove nothing
+  visible changed: computed tokens and screenshots compared before and after (B-012).
+
 ## [1.1.1] - 2026-12-13
 
 ### Changed

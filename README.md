@@ -232,6 +232,45 @@ After step 1 the project has `DESIGN_RULES.md`, a `.cursorrules` pointer, and a 
 `CLAUDE.md`. Start your first prompt with: *"Follow DESIGN_RULES.md."* The rules end with a checklist the agent runs
 before handing a screen over.
 
+### An existing app that carries a copy of the tokens
+
+An app that once copied `tokens/variables.css` into its own source can take the tokens from a pinned release
+instead, with no visible change. Prove "no visible change" by measuring it, before and after.
+
+1. **Capture the before**, on the untouched app: build it, serve the build, and script a headless browser to (a)
+   dump every `--*` custom property computed on `:root`, in light and in dark, and (b) screenshot the main screens
+   in both themes, at one fixed viewport, with a model or demo loaded so the screens have content. Make every
+   frame deterministic: pause anything that animates, refit canvases. Run the capture twice and compare the two: what
+   still differs is your noise floor.
+2. **Install a pinned tag**, never the moving default branch:
+
+   ```bash
+   npm i github:CoachSteff/designed-by-coachsteff#v1.1.1
+   ```
+
+3. **Compare the copy with the package.** Diff the app's copy against
+   `node_modules/@coachsteff/designed-by-coachsteff/tokens/variables.css`. Every value they share must be identical;
+   if one is not, stop and settle it in the design system first. The package may define more tokens than the copy
+   did: check none of them has a name the app also sets itself. Where one does, the app's value must win, which it
+   does as long as the app's own stylesheet is imported after the package.
+4. **Replace the copy with the import**, keeping the app's own tokens after it, and delete the copy:
+
+   ```css
+   @import "@coachsteff/designed-by-coachsteff/tokens/variables.css";  /* was: @import "./styles/tokens.css"; */
+   @import "./styles/app.css";                                          /* the app's own tokens, unchanged */
+   ```
+
+   Leave the app's own Tailwind mapping (`@theme`) as it is.
+5. **Keep the app's own colours** (rule 12): loop, chart, status and label colours and anything else the app set
+   itself stay exactly as they are. `git diff` on those files must come back empty.
+6. **Repoint tests** that read the old file from disk to
+   `node_modules/@coachsteff/designed-by-coachsteff/tokens/variables.css`, then run the app's tests, typecheck and
+   build.
+7. **Capture the after** with the same script, and compare: the custom-property dumps with a diff (0 changed
+   values; tokens the package adds and the app never uses are listed, not counted), the screenshots pixel by pixel (0
+   differing pixels beyond the noise floor of step 1, or every difference explained).
+8. **Record it** as a line in the app's changelog, naming the pinned version.
+
 ## Releases
 
 Versions follow [Semantic Versioning](https://semver.org) and every release is a tag with notes on the
