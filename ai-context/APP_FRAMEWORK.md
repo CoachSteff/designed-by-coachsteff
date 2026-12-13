@@ -192,7 +192,8 @@ through `--loop`.
   change them.
 - **Language.** NL, EN and FR from the first version for Belgian audiences. Keep labels short; Dutch and French run
   about 30% longer than English, so never size a control to its English label.
-- **Responsive.** ≥1024 px everything side by side. 768 to 1023 px panels become sheets. Below 768 px the sidebar is a
+- **Responsive.** ≥2400 px (`ultra:`) one more column, ≥1920 px (`wide:`) card grids gain a column, ≥1280 px (`xl:`)
+  a side column; nothing is a centred fixed-width column. ≥1024 px everything side by side. 768 to 1023 px panels become sheets. Below 768 px the sidebar is a
   sheet, the switches move to Settings, nothing scrolls sideways, every target is 44 px.
 
 ## 10. Standard words
