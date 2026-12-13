@@ -1,7 +1,6 @@
 # Designed by CoachSteff
 
-The design language behind every CoachSteff site and app: coachsteff.live, CoachSteff.live Studio, Future Thinking
-Studio, the online version of Marisou, and every new vibe-coded project. This repository is the **master**: tokens,
+The design language behind every CoachSteff site and app, and every new vibe-coded project. This repository is the **master**: tokens,
 components and the AI design rules live here, and projects take them from here. Never change a token inside a
 project; change it here and re-sync.
 
@@ -63,8 +62,7 @@ small, uppercase and widely tracked.
 ## Existing apps keep their colours
 
 When an app has already determined colours, they stay exactly as they are: its palette, label colours, status
-colours that mirror another system (Marisou follows Craft Agents), chart and loop colours (Future Thinking Studio's
-orange R and purple B loops match its simulation bar). Moving an app onto this system means tokens for everything it
+colours that mirror another system, chart and data colours that match other parts of the product. Moving an app onto this system means tokens for everything it
 has not decided yet, never recolouring what it has. This is rule 12 in `ai-context/DESIGN_RULES.md` and it beats the
 other colour rules.
 
@@ -84,7 +82,7 @@ other colour rules.
 
 ## App framework
 
-Websites are covered above; apps get a framework of their own, distilled from Future Thinking Studio and Marisou:
+Websites are covered above; apps get a framework of their own, distilled from two CoachSteff apps:
 [ai-context/APP_FRAMEWORK.md](ai-context/APP_FRAMEWORK.md). It fixes the five regions of an app screen (sidebar, top
 bar, view, panel, status bar), the order of everything in the sidebar and the top bar, how panels fold into rails,
 the standard menus, lists with bulk actions, filters, settings, the assistant, undo versus confirm, and the standard
@@ -212,7 +210,3 @@ License 1.1.
    variables, and the accent is still `#00BFFF`.
 3. Look at `docs/index.html` in light and dark.
 4. Commit, push, then update the projects (`npm update @coachsteff/designed-by-coachsteff`, or re-copy for plain HTML sites).
-
-Projects that still carry their own copy of the tokens: coachsteff-hq (`site/design/`) and Future Thinking Studio
-(`src/styles/tokens.css`). CoachSteff.live Studio imports `tokens/variables.css` from this package (Studio B-012). Marisou's web app still runs on
-Fluent 2 and its own palette, and is set to move onto this system, keeping the colours it has already determined.
