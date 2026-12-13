@@ -41,7 +41,9 @@ The design language behind every CoachSteff site and app, and every new vibe-cod
 components and the AI design rules live here, and projects take them from here. Never change a token inside a
 project; change it here and re-sync.
 
-**Open [docs/index.html](docs/index.html) in a browser** for the live style guide (with a light/dark switch).
+**See it live at [design.coachsteff.live](https://design.coachsteff.live)**: the style guide (with a light/dark switch)
+and the [app templates](https://design.coachsteff.live/templates/). Offline, open [docs/index.html](docs/index.html) in a
+browser.
 
 ## The language in one paragraph
 
@@ -131,6 +133,9 @@ open from disk; serve the folder (`python3 -m http.server 4160`) for the full ex
 point of a new app, or rebuild it with the React components.
 
 ## What is in here
+
+Everything under `docs/`, `templates/`, `tokens/`, `components/` and `assets/` is also published at
+[design.coachsteff.live](https://design.coachsteff.live) on every push to `main`.
 
 ```
 tokens/
