@@ -1,13 +1,24 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 10
+next_id: 13
 last_groomed: 2026-12-13
 ---
 
 ## Doing
 
 ## Ready
+### B-011 Run `npm run check` on every pull request and every push to main  `P1`
+- Added: 2026-12-13 · source: Steff (asked explicitly), session 261213-ivory-flint
+- Done when: (1) `.github/workflows/check.yml` runs `npm run check` on `pull_request` and on `push` to `main`, on a current Node LTS, every action pinned to a version tag; (2) a pull request carrying the workflow shows the check green on GitHub; (3) a scratch pull request that breaks a token (an undefined `var()` or a failing contrast pair) shows it red, and is then closed unmerged with its branch deleted; (4) the README carries a badge for this workflow's status on `main`.
+- Notes: a signal, not a gate: no branch protection. check.mjs is pure Node, so no `npm ci` needed. Public repo, so no Actions minutes cost.
+### B-010 Publish the style guide and the app templates on GitHub Pages  `P1`
+- Added: 2026-12-13 · source: Steff, session 261213-ivory-flint
+- Done when: (1) a Pages workflow publishes `docs/`, `templates/`, `tokens/`, `components/` and `assets/` with their relative paths intact, after `npm run check` passes; (2) https://coachsteff.github.io/designed-by-coachsteff/docs/ and .../templates/ answer 200, and the root URL lands on the style guide; (3) a scripted crawl of every relative `href`/`src` in `docs/index.html` and `templates/*.html` on the live site finds 0 non-200 answers; (4) headless Chrome screenshots of the live style guide and templates index, light and dark, show the tokens applied; (5) the README links the live URL near the top and in "What is in here".
+- Notes: outward-facing, put in the sprint by Steff (goal 1, 13 Dec). Pages source is "GitHub Actions" (`gh api -X POST repos/.../pages -f build_type=workflow`).
+### B-012 Show how an existing app swaps its copied tokens for a pinned release  `P2`
+- Added: 2026-12-13 · source: Steff (first real consumer), session 261213-ivory-flint
+- Done when: (1) the README section "Use it in a new project" gains a subsection for an app that already carries a copy of the tokens: install a pinned tag, replace the copy with `@import` from the package, keep the app's own colours (rule 12), repoint tests that read the old file; (2) every step in it was carried out on the first consuming app's branch, which builds and passes its tests; (3) everything that app needed and the system lacks is a new backlog item here; (4) no file names the app (B-006).
 
 ## Open
 
