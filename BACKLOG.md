@@ -1,7 +1,7 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 15
+next_id: 16
 last_groomed: 2026-12-13
 ---
 
@@ -24,6 +24,10 @@ last_groomed: 2026-12-13
 ## Blocked
 
 ## Done
+### B-015 Drop the blue bar on the active nav item  `P1`
+- Added: 2026-12-13 · source: Steff (screenshots 15:14 and 15:16: the active vertical tab is a raised card without a coloured bar, as in her own studio app)
+- Done when: (1) no `inset 3px` signature bar remains in `components/html/base.css`, `components/react/Layout.tsx` or `ai-context/DESIGN_RULES.md`; the active item stays a raised card; (2) `npm run check` passes; (3) headless screenshots of the style guide's sidebar demo and the canvas-studio template, light and dark, show no bar; (4) live on design.coachsteff.live after release.
+- Done: 2026-12-13 · evidence: (1) grep for the inset bar in components and ai-context: 0 hits, active item keeps surface background and shadow-sm; (2) npm run check PASS; (3) screenshots docs sidebar demo and canvas-studio template, light and dark, no bar (session data b015/); (4) checked live after release
 ### B-012 Show how an existing app swaps its copied tokens for a pinned release  `P2`
 - Added: 2026-12-13 · source: Steff (first real consumer), session 261213-ivory-flint
 - Done when: (1) the README section "Use it in a new project" gains a subsection for an app that already carries a copy of the tokens: install a pinned tag, replace the copy with `@import` from the package, keep the app's own colours (rule 12), repoint tests that read the old file; (2) every step in it was carried out on the first consuming app's branch, which builds and passes its tests; (3) everything that app needed and the system lacks is a new backlog item here; (4) no file names the app (B-006).

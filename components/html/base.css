@@ -320,7 +320,7 @@ a.media-card:hover, button.media-card:hover { border-color: var(--color-border-s
 .app__content { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-6); }
 .nav-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--color-ink-soft); text-decoration: none; }
 .nav-item:hover { background: color-mix(in srgb, var(--color-surface) 60%, transparent); color: var(--color-ink); }
-.nav-item[aria-current="page"] { background: var(--color-surface); color: var(--color-ink); font-weight: var(--weight-semibold); box-shadow: var(--shadow-sm), inset 3px 0 0 var(--color-signature); }
+.nav-item[aria-current="page"] { background: var(--color-surface); color: var(--color-ink); font-weight: var(--weight-semibold); box-shadow: var(--shadow-sm); }
 @media (max-width: 767px) { .app__sidebar { display: none; } }
 
 /* --- Designed by CoachSteff (the fixed signature) ------------------------- */

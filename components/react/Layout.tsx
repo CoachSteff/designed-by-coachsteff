@@ -97,7 +97,7 @@ export function SidebarBrand({ mark, name, sub }: { mark?: ReactNode; name: Reac
   )
 }
 
-/** One entry in the sidebar. The active one is raised as a card with a blue inset bar. */
+/** One entry in the sidebar. The active one is raised as a card, without a coloured bar. */
 export function NavItem({
   active = false,
   icon,
@@ -111,7 +111,7 @@ export function NavItem({
       className={cx(
         'flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm no-underline transition-colors',
         active
-          ? 'bg-card font-semibold text-fg shadow-[var(--shadow-sm),inset_3px_0_0_var(--color-signature)]'
+          ? 'bg-card font-semibold text-fg shadow-[var(--shadow-sm)]'
           : 'text-fg-soft hover:bg-card/60 hover:text-fg',
         className,
       )}
