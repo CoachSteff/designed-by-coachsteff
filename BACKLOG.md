@@ -7,24 +7,29 @@ last_groomed: 2026-12-13
 
 ## Doing
 
-## Ready
-### B-011 Run `npm run check` on every pull request and every push to main  `P1`
-- Added: 2026-12-13 · source: Steff (asked explicitly), session 261213-ivory-flint
-- Done when: (1) `.github/workflows/check.yml` runs `npm run check` on `pull_request` and on `push` to `main`, on a current Node LTS, every action pinned to a version tag; (2) a pull request carrying the workflow shows the check green on GitHub; (3) a scratch pull request that breaks a token (an undefined `var()` or a failing contrast pair) shows it red, and is then closed unmerged with its branch deleted; (4) the README carries a badge for this workflow's status on `main`.
-- Notes: a signal, not a gate: no branch protection. check.mjs is pure Node, so no `npm ci` needed. Public repo, so no Actions minutes cost.
-### B-010 Publish the style guide and the app templates on GitHub Pages  `P1`
-- Added: 2026-12-13 · source: Steff, session 261213-ivory-flint
-- Done when: (1) a Pages workflow publishes `docs/`, `templates/`, `tokens/`, `components/` and `assets/` with their relative paths intact, after `npm run check` passes; (2) https://coachsteff.github.io/designed-by-coachsteff/docs/ and .../templates/ answer 200, and the root URL lands on the style guide; (3) a scripted crawl of every relative `href`/`src` in `docs/index.html` and `templates/*.html` on the live site finds 0 non-200 answers; (4) headless Chrome screenshots of the live style guide and templates index, light and dark, show the tokens applied; (5) the README links the live URL near the top and in "What is in here".
-- Notes: outward-facing, put in the sprint by Steff (goal 1, 13 Dec). Pages source is "GitHub Actions" (`gh api -X POST repos/.../pages -f build_type=workflow`).
 ### B-012 Show how an existing app swaps its copied tokens for a pinned release  `P2`
 - Added: 2026-12-13 · source: Steff (first real consumer), session 261213-ivory-flint
 - Done when: (1) the README section "Use it in a new project" gains a subsection for an app that already carries a copy of the tokens: install a pinned tag, replace the copy with `@import` from the package, keep the app's own colours (rule 12), repoint tests that read the old file; (2) every step in it was carried out on the first consuming app's branch, which builds and passes its tests; (3) everything that app needed and the system lacks is a new backlog item here; (4) no file names the app (B-006).
+- Started: 2026-12-13
+- Sprint: 261213-fine-eddy · worker: 261213-silver-pass · attempt: 1
+
+## Ready
 
 ## Open
 
 ## Blocked
 
 ## Done
+### B-010 Publish the style guide and the app templates on design.coachsteff.live  `P1`
+- Added: 2026-12-13 · source: Steff, session 261213-ivory-flint; domain chosen by Steff 13 Dec (session 261213-fine-eddy)
+- Done when: (1) a Pages workflow publishes `docs/`, `templates/`, `tokens/`, `components/` and `assets/` with their relative paths intact, after `npm run check` passes; (2) `design.coachsteff.live` is a CNAME to `coachsteff.github.io` in the Hostinger zone of coachsteff.live (zone snapshot taken first, no other record changed), set as the Pages custom domain with HTTPS enforced; (3) https://design.coachsteff.live/docs/ and /templates/ answer 200 over HTTPS with a valid certificate, and the root URL lands on the style guide; (4) a scripted crawl of every relative `href`/`src` in `docs/index.html` and `templates/*.html` on the live site finds 0 non-200 answers; (5) headless Chrome screenshots of the live style guide and templates index, light and dark, show the tokens applied; (6) the README links the live URL near the top and in "What is in here".
+- Notes: outward-facing, put in the sprint by Steff (goal 1, 13 Dec; DNS at Hostinger allowed). Pages source is "GitHub Actions".
+- Done: 2026-12-13 · evidence: (1) pages.yml runs check then deploys the five folders, runs 49115306493/49115325697 green; (2) CNAME design -> coachsteff.github.io added (zone 41 -> 42 records, Hostinger snapshot 204420772), Pages cname set, HTTPS enforced, cert approved; (3) /, /docs/, /templates/ 200 with valid TLS, root redirects to docs/; (4) crawl 15 relative URLs over 6 pages, 0 non-200; (5) light/dark screenshots checked by lead; (6) README links at intro and in What is in here · commit a280be4 (PR #5)
+### B-011 Run `npm run check` on every pull request and every push to main  `P1`
+- Added: 2026-12-13 · source: Steff (asked explicitly), session 261213-ivory-flint
+- Done when: (1) `.github/workflows/check.yml` runs `npm run check` on `pull_request` and on `push` to `main`, on a current Node LTS, every action pinned to a version tag; (2) a pull request carrying the workflow shows the check green on GitHub; (3) a scratch pull request that breaks a token (an undefined `var()` or a failing contrast pair) shows it red, and is then closed unmerged with its branch deleted; (4) the README carries a badge for this workflow's status on `main`.
+- Notes: a signal, not a gate: no branch protection. check.mjs is pure Node, so no `npm ci` needed. Public repo, so no Actions minutes cost.
+- Done: 2026-12-13 · evidence: (1) check.yml on pull_request + push main, Node 26, actions pinned v7.0.1/v7.2.0; (2) PR #3 green, push run on main green (run 49115222636); (3) PR #4 broken token red (run 49115130253), closed unmerged; (4) badge in README · commit 0b1a343
 ### B-009 State that the repo is an educational example that takes no contributions  `P2`
 - Added: 2026-12-13 · source: Steff
 - Done when: the README says, at the top and in Licence, that this is an example for educational purposes that others may copy but not contribute to; `CONTRIBUTING.md` says the same and that issues and pull requests are closed unreviewed; GitHub issues are switched off.
