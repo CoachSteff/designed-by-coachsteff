@@ -86,6 +86,28 @@ Prefer soft fills (`bg-failed/12 text-fg`) over solid fills; solid only for smal
 (`--gradient-organic`, `--gradient-technic`) are for a hero band or an illustration at most once per page, never behind
 body text.
 
+Charts that must tell several series apart take the chart palette (`tokens/variables.css`) when the app has not
+already coloured them; an app's own series colours stay (rule 12). The series go in this order, so the first series is
+always the blue and a series keeps its colour across every chart of a screen:
+
+| Series | Token | Utility | Colour |
+|---|---|---|---|
+| 1 (the main one) | `--chart-1` | `stroke-chart-1`, `fill-chart-1`, `bg-chart-1` | Signature #00BFFF |
+| 2 | `--chart-2` | `…-chart-2` | Purple #7E00FF |
+| 3 | `--chart-3` | `…-chart-3` | Leaf #659E2E |
+| 4 | `--chart-4` | `…-chart-4` | Orange #F37A21 |
+| 5 | `--chart-5` | `…-chart-5` | Crimson #A61C38 |
+| 6 | `--chart-6` | `…-chart-6` | Sunflower #FFCC01 |
+| 7 | `--chart-7` | `…-chart-7` | Lime #AED002 |
+| 8 | `--chart-8` | `…-chart-8` | Signature strong #0A9BD4 |
+
+Chrome: `--chart-grid` (gridlines), `--chart-axis` (axis, hover rule), `--chart-label` (ticks), `--chart-title`
+(title, values), `--chart-muted` ("other", no data), `--chart-gap` (the edge between touching marks). Every one is an
+alias of a brand token, so a chart follows light and dark by itself. A chart with one series stays in ink tones with
+blue for the highlighted item (APP_FRAMEWORK section 8). A chart labels every series (legend, direct label or
+tooltip), because colour is never the only signal. Past eight series, split or group the chart. In React,
+`CHART_SERIES`, `CHART_CHROME` and `chartColour(i)` hand out the same values.
+
 ## 4. Typography
 
 | Use | Font | Size | Weight | Notes |
@@ -163,12 +185,12 @@ Every product carries it, always last, always quiet:
 
 React (`@coachsteff/designed-by-coachsteff/react`): `Button`, `ButtonLink` (variants primary, secondary, quiet, danger; sizes
 lg, md, sm, xs), `Card`, `CardTitle`, `SectionLabel`, `Callout`, `Field` + `Input`, `Textarea`, `Select`, `Checkbox`,
-`Badge`, `StatusPill`, `Segmented` + `SegmentedOption`, `Eyebrow`, `SigRule`, `Lead`, `Container`, `Section`,
+`Badge`, `StatusPill`, `MediaCard` + `MediaThumb`, `Segmented` + `SegmentedOption`, `Eyebrow`, `SigRule`, `Lead`, `Container`, `Section`,
 `AppShell`, `StatusBar`, `StatusItem`, `SidebarBrand`, `NavItem`, `Topbar`, `ThemeSwitch`, `CoachSteffMark`, `DesignedByCoachSteff`, `SiteFooter`.
 
 Plain HTML (`components/html/base.css`): `.container`, `.section`, `.section--tint`, `.hero`, `.eyebrow`, `.lead`,
 `.sig-rule`, `.btn` + `--primary|--secondary|--quiet|--danger|--sm|--md`, `.card`, `.card--feature`, `.card--app`,
-`.tier-badge`, `.badge` + `--live|--queued|--active|--failed|--agent|--neutral`, `.status` + same modifiers,
+`.media-card` + `.media-thumb` (`--square`, `--row`), `.media-grid`, `.tier-badge`, `.badge` + `--live|--queued|--active|--failed|--agent|--neutral`, `.status` + same modifiers,
 `.callout`, `.form`, `.field`, `.label`, `.input`, `.textarea`, `.checkbox`, `.segmented`, `.app` shell,
 `.nav-item`, `.footer`, `.designed-by`.
 
@@ -176,6 +198,10 @@ App patterns in plain HTML (`components/html/app.css` + `app.js`): `.shell`, `.s
 `.search`, `.icon-btn`, `.avatar`, `.menu`, `.panel` + `.rail`, `.tabs`, `.chip`, `.tag`, `.row`, `.bulkbar`, `.tile`,
 `.empty`, `.canvas` + `.float`, `.drawer`, `.thread` + `.msg`, `.composer`, `.settings`, `.statusbar`, `.dialog`,
 `.toast`. Icons: `<svg class="i" data-i="plus"></svg>`.
+
+A picture of a video, an episode or a post always sits in a media thumbnail: a fixed 16:9 (or square) box on
+`bg-canvas-alt` with a faint placeholder icon, the image `object-cover` on top and hidden when it fails to load, so a
+grid never jumps and never shows a broken image.
 
 When you need something new (a table, a dialog, a tab bar), build it from the same parts: `bg-card` or `bg-raised`,
 `border-line`, `rounded-md` or `rounded-lg`, `shadow-menu` if it floats, Inter `text-sm`, a Fraunces title if it has one.

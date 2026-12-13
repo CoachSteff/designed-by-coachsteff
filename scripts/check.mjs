@@ -44,6 +44,8 @@ const required = [
   "--color-crimson", "--color-lime", "--color-orange", "--color-leaf", "--color-sunflower",
   "--font-display", "--font-body",
   "--text-base", "--text-4xl", "--space-4", "--radius-md", "--shadow-md",
+  "--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6", "--chart-7", "--chart-8",
+  "--chart-muted", "--chart-grid", "--chart-axis", "--chart-label", "--chart-title", "--chart-gap",
 ];
 for (const t of required) tokens[t] ? ok(t) : fail(`missing token ${t}`);
 
@@ -137,10 +139,21 @@ const sigHex = hexOf("--color-signature");
   ? fail("retired accent #0A6E8F still present")
   : ok("no trace of retired #0A6E8F");
 
+/* ---- (7) chart palette: aliases of brand tokens only -------------------- */
+console.log("[7] Chart palette: every --chart-* is a var() of a brand token, no colour of its own");
+const chartTokens = Object.keys(tokens).filter((t) => t.startsWith("--chart-"));
+for (const t of chartTokens) {
+  const m = tokens[t].match(/^var\(\s*(--color-[\w-]+)\s*\)$/);
+  m && tokens[m[1]] ? ok(`${t} -> ${m[1]}`) : fail(`${t} must be var(--color-…) of a defined token (is ${tokens[t]})`);
+}
+const series = chartTokens.filter((t) => /^--chart-\d+$/.test(t)).map((t) => tokens[t]);
+new Set(series).size === series.length ? ok(`${series.length} series, all distinct`) : fail("two chart series share a colour");
+hexOf("--chart-1") === "#00BFFF" ? ok("--chart-1 is the signature blue") : fail("--chart-1 must be the signature blue");
+
 /* ---- coverage hint (item 3) — informational, not gating this pass ------- */
 if (html) {
   console.log("[3] Component coverage in system.html (informational)");
-  const need = ["hero", "ladder", "btn", "input", "footer", "card", "badge", "status", "segmented", "designed-by"];
+  const need = ["hero", "ladder", "btn", "input", "footer", "card", "badge", "status", "segmented", "designed-by", "media-card", "media-thumb", "chart-1"];
   for (const n of need) new RegExp(n, "i").test(html) ? ok(n) : console.log("  · not yet: " + n);
 }
 

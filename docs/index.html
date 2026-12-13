@@ -151,6 +151,46 @@
   </div>
 </section>
 
+<section class="section" id="media">
+  <div class="container">
+    <p class="eyebrow">Media and charts</p>
+    <h2>Media cards and the chart palette</h2>
+    <p class="sg-label">Media cards: 16:9 or square, a quiet tile behind the picture. The third has no picture yet.</p>
+    <div class="media-grid">
+      <article class="media-card"><div class="media-thumb"><svg class="media-thumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><img src="../assets/palette.svg" alt=""><span class="media-thumb__badge">4:12</span></div><div class="media-card__body"><h3 class="media-card__title">A video with its thumbnail</h3><p class="media-card__meta">Published, 12 Dec</p></div></article>
+      <article class="media-card"><div class="media-thumb media-thumb--square"><svg class="media-thumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg><img src="../assets/brand/coachsteff-palette.svg" alt=""></div><div class="media-card__body"><h3 class="media-card__title">A short, square</h3><p class="media-card__meta">Queued</p></div></article>
+      <article class="media-card"><div class="media-thumb"><svg class="media-thumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></div><div class="media-card__body"><h3 class="media-card__title">No picture yet: the tile stays</h3><p class="media-card__meta">Draft</p></div></article>
+    </div>
+    <p class="sg-label">In a list row: <code>.media-thumb--row</code></p>
+    <div style="display:flex; align-items:center; gap: var(--space-3)"><span class="media-thumb media-thumb--row"><svg class="media-thumb__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></svg></span><span>Episode 12: the row size, 64 px wide</span></div>
+    <p class="sg-label">Chart palette, in series order: <code>--chart-1</code> to <code>--chart-8</code>, aliases of the brand colours</p>
+    <div class="sg-grid">
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-1)"></div><div class="sw__meta">1 Signature<br><code>--chart-1</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-2)"></div><div class="sw__meta">2 Purple<br><code>--chart-2</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-3)"></div><div class="sw__meta">3 Leaf<br><code>--chart-3</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-4)"></div><div class="sw__meta">4 Orange<br><code>--chart-4</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-5)"></div><div class="sw__meta">5 Crimson<br><code>--chart-5</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-6)"></div><div class="sw__meta">6 Sunflower<br><code>--chart-6</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-7)"></div><div class="sw__meta">7 Lime<br><code>--chart-7</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--chart-8)"></div><div class="sw__meta">8 Signature strong<br><code>--chart-8</code></div></div>
+    </div>
+    <p class="sg-label">A chart: grid, axis and labels from the chart chrome, one colour per series, every series labelled</p>
+    <article class="card card--app" style="max-width: 36rem">
+      <svg viewBox="0 0 360 132" width="100%" role="img" aria-label="Example chart: three series over six weeks">
+        <text x="0" y="14" font-size="13" font-weight="600" fill="var(--chart-title)">Audience per week</text>
+        <line x1="32" x2="300" y1="40" y2="40" stroke="var(--chart-grid)"/><line x1="32" x2="300" y1="80" y2="80" stroke="var(--chart-grid)"/>
+        <line x1="32" x2="300" y1="120" y2="120" stroke="var(--chart-axis)"/>
+        <text x="26" y="124" font-size="11" text-anchor="end" fill="var(--chart-label)">0</text><text x="26" y="84" font-size="11" text-anchor="end" fill="var(--chart-label)">50</text><text x="26" y="44" font-size="11" text-anchor="end" fill="var(--chart-label)">100</text>
+        <polyline fill="none" stroke="var(--chart-1)" stroke-width="2" points="32,100 86,92 140,80 194,70 248,58 300,46"/>
+        <polyline fill="none" stroke="var(--chart-2)" stroke-width="2" points="32,110 86,108 140,100 194,96 248,90 300,86"/>
+        <polyline fill="none" stroke="var(--chart-3)" stroke-width="2" points="32,116 86,112 140,114 194,108 248,104 300,100"/>
+        <circle cx="300" cy="46" r="3.5" fill="var(--chart-1)" stroke="var(--chart-gap)" stroke-width="1.5"/>
+        <text x="306" y="50" font-size="11" fill="var(--chart-title)">Audience</text><text x="306" y="90" font-size="11" fill="var(--chart-title)">Reach</text><text x="306" y="110" font-size="11" fill="var(--chart-title)">Engaged</text>
+      </svg>
+    </article>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="container footer__row">
     <span>The CoachSteff design system. Change tokens here, nowhere else.</span>

@@ -178,7 +178,8 @@ For everything the app has not decided yet, the defaults below apply.
   from), use it consistently on every screen of that app, and pair the colour with a word or letter (`R1`, `prioriteit`)
   so it never carries the meaning alone.
 - **Default when the app has no meaning of its own:** user-made tags are neutral (`.tag`, grey dot), canvas and chart
-  content uses ink tones with blue for the selected or highlighted item.
+  content uses ink tones with blue for the selected or highlighted item. A chart that must tell several series apart takes the chart
+  palette (`--chart-1` to `--chart-8`, DESIGN_RULES section 3) in order.
 - **The assistant** is purple wherever the app has no other use for purple.
 
 Hooks: a tag takes any colour through `--dot` (`<span class="tag" style="--dot: var(--color-orange)">`), a loop mark

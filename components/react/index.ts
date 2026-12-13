@@ -1,6 +1,7 @@
 export { cx } from './cx'
 export { Button, ButtonLink, buttonClass, type ButtonSize, type ButtonVariant } from './Button'
 export { Card, CardTitle, SectionLabel, Callout, type Density } from './Card'
+export { MediaThumb, MediaCard, CHART_SERIES, CHART_CHROME, chartColour } from './MediaCard'
 export { Input, Textarea, Select, Field, Checkbox } from './Input'
 export { Badge, StatusPill, type Tone } from './Badge'
 export { Segmented, SegmentedOption } from './Segmented'
