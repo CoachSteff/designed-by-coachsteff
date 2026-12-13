@@ -12,6 +12,8 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
   every push to `main` after `npm run check` passes (B-010).
 - A GitHub Action runs `npm run check` on every pull request and every push to `main`, with a status badge in the
   README (B-011).
+- The README shows how an existing app swaps its copy of the tokens for a pinned release, and how to prove nothing
+  visible changed: computed tokens and screenshots compared before and after (B-012).
 
 ## [1.1.1] - 2026-12-13
 
