@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": "github:CoachSteff/designed-by-coachsteff",
   "type": "module",
-  "files": ["LICENSE", "TRADEMARKS.md", "CHANGELOG.md", "tokens", "components", "assets", "ai-context", "docs", "templates"],
+  "files": ["LICENSE", "TRADEMARKS.md", "CHANGELOG.md", "tokens", "components", "assets", "ai-context", "docs", "templates", "scripts"],
   "exports": {
     "./react": "./components/react/index.ts",
     "./tokens/*": "./tokens/*",
@@ -17,7 +17,8 @@
   },
   "scripts": {
     "check": "node scripts/check.mjs",
-    "add": "node scripts/add-to-project.mjs"
+    "add": "node scripts/add-to-project.mjs",
+    "audit": "node scripts/audit-shell.mjs"
   },
   "peerDependencies": {
     "@fontsource-variable/fraunces": ">=5",

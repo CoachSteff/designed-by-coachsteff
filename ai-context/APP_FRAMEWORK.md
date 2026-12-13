@@ -7,6 +7,89 @@ and what they do. Read both. When they conflict, DESIGN_RULES.md wins.
 Distilled from two CoachSteff apps, a canvas studio and an AI workspace (December 2026). Working examples: `templates/` (open
 `templates/index.html`). Plain CSS in `components/html/app.css`, behaviour in `components/html/app.js`.
 
+## 0. Follow it exactly: what that means and how to prove it
+
+**"Exactly" means the template's structure first, its looks second.** An app follows this framework when its shell
+*is* the template's shell: the same regions, the same elements in the same order, the same class names from
+`components/html/app.css`. An app that keeps its own layout and swaps in the tokens has the right colours on the wrong
+screen, and does not follow it. Token parity and computed-style comparisons only compare elements the app already
+has; they never notice a missing Projects item, a missing assistant rail or a signature typed as plain text. Those are
+the failures this section exists to prevent.
+
+### The procedure, in this order
+
+1. **Write the shell map** (below) in the app's own design notes before touching code, with the app's own nouns in
+   every slot. A slot that does not apply says why. This is where an app with other nouns (songs, sessions, boards)
+   decides what its documents, projects and sections are, instead of leaving them out.
+2. **Start from the closest template and copy its markup.** `canvas-studio.html` for one document edited on a stage,
+   `workspace.html` for a conversation beside the work, `library.html` for collections, `settings.html` for Settings
+   and About. Load `tokens/variables.css`, `components/html/base.css` and `components/html/app.css` unchanged. In
+   React, write the same markup as JSX with the same class names (`className="sidebar"`, `"nav-item nav-item--doc"`,
+   `"rail"` …). Do not restyle the app's existing components to look alike, and do not prefix or rename the classes.
+3. **Fill the slots with the app's content.** The app's own work goes inside `.shell__view` and inside panels; the
+   regions around it stay as the template has them.
+4. **Run the shell audit**, light and dark: `node node_modules/@coachsteff/designed-by-coachsteff/scripts/audit-shell.mjs <url>`
+   (in this repository: `npm run audit -- <url>`). It must say `Shell audit PASS`. In a Playwright suite, load
+   `components/html/shell-audit.js` with `page.addScriptTag` and assert `CoachSteffShellAudit().failures` is empty.
+   Options: `--no-assistant` only for an app with no AI planned, `--no-documents` only for an app where users make
+   nothing, `--no-account` only for an app without sign-in. Each option used is written in the shell map with its reason.
+5. **Compare the screenshots.** `--out <folder>` saves the app at 1440 x 900 in light and dark. Put them beside the
+   template's and hand both over. The template shots are `docs/reference/<template>-<light|dark>.png` in the package,
+   online at https://design.coachsteff.live/docs/reference/canvas-studio-light.png and its siblings (`workspace`,
+   `library`, `settings`; `-dark`). Same regions in the same places, or it is not done.
+
+A sprint lead who briefs this work writes steps 4 and 5 into the acceptance criteria. A computed-style comparison may
+be added, but it never replaces the audit and the screenshots.
+
+### The shell map
+
+Copy this table into the app's design notes and fill in the right-hand column.
+
+| Slot | Template element | The app's own |
+|---|---|---|
+| Product name, sub-label, stage | `.brand` | |
+| Create action | `.nav-item--create` "+ New …" | the thing a user makes most |
+| Sections (screens) | `.nav-item` with icon | each screen of the app |
+| Projects | `.nav-item` "Projects" | folders of the user's documents |
+| Pinned, Recent | `.section-label` + `.nav-item--doc` | the user's documents (models, sessions, songs …) |
+| Document menu | `…` on a document: Pin, Rename, Move to project, Delete | |
+| Foot | Documentation, Settings | |
+| Top-bar title and subtitle | `.topbar__title` | the open document and the question it answers |
+| Top-bar actions | Share, language, theme, avatar | |
+| View pattern | page, tabs, list, tiles, canvas (section 4) | |
+| The one primary action | `.btn--primary` | one per view |
+| Panels and their rails | `.panel` + `.rail` | properties, details, tools |
+| Assistant | `.panel` "Assistant" + `.rail` | rightmost rail; left `.panel--start` when the user works beside a conversation |
+| Drawer | `.drawer` | results, timelines, logs under the work |
+| Status bar, left | `.statusbar__item` | runtime, activity, counts |
+| Status bar, right | facts, then `a.designed-by` | |
+
+**A worked example with other nouns: a music studio.** Create: `+ New song`. Sections: Studio, Arrange, Sounds.
+Projects: folders of songs. Pinned and Recent: songs, each with the `…` menu (Pin, Rename, Move to project, Delete),
+so there are no Rename or Delete buttons anywhere in the sidebar. Top bar: the song's name, "120 BPM · 4 parts" as the
+subtitle, then Share, language, theme, avatar. View: document tabs for the song's parts (Beat, Bass, Melody) above an
+editor that sits straight on the canvas, no card around it; Play is the one primary. Panels: Mixer, Piano roll and
+Keyboard on the right, each closing from its header into a rail, with the Assistant rail rightmost; the timeline is
+the drawer. Status bar: "Audio running", "Samples loaded", then "Designed by CoachSteff" bottom right.
+
+### Never
+
+Each of these has happened in a real app that was told to "follow the design system exactly". The audit rule that
+catches it is in brackets.
+
+- An app's own shell, renamed or restyled to look like the template, instead of the template's markup (S1).
+- A sidebar with a heading ("Library"), a Hide button or rows of buttons (New, Rename, Delete). The sidebar holds nav
+  items only; new is the create action, everything else is in the document's `…` menu (S7).
+- No Projects item, or no Pinned and Recent lists, because the app's documents have another name (S4, S5).
+- Panel toggles ("Mixer", "Piano roll") or a theme `<select>` in the top bar. Panels open from their rails; the theme
+  is the three-icon switch (T1).
+- A second title bar inside the view ("Code" with its own view switcher) repeating what the top bar and tabs say (V1).
+- A bordered card around the view's content, with a bordered editor inside it: two frames a few pixels apart.
+  Regions are divided by one hairline; the view's content sits on the canvas (V2).
+- No assistant rail because the assistant is not built yet. An app with AI, built or planned, has the Assistant rail
+  at the far right from its first version; until the assistant works, its panel says what it will do (P2).
+- "Designed by CoachSteff" typed as text in a span, without the mark or the link. Copy the snippet (B1, B2).
+
 ## 1. The shell
 
 Every app has the same five regions. Sidebar, top bar, view and status bar are required; panels and the drawer
@@ -50,6 +133,10 @@ Top to bottom, always in this order:
 5. **Foot**: Documentation (with an external-link arrow) and Settings. The signature is not in the sidebar; it lives
    in the status bar (section 3b).
 
+An app where users make things always has the create action, a **Projects** section and the Pinned and Recent lists,
+whatever its documents are called (section 0, the shell map). The sidebar holds nav items and nothing else: no
+headings, no buttons, no fields. Renaming, moving and deleting live in the document's `…` menu.
+
 **Collapse.** The button in the sidebar head folds it to a rail of icons (Cmd+\ toggles it). The rail hides labels,
 counts, section labels and the document lists; clicking the app mark expands it again. The choice is remembered.
 Below 768 px the sidebar becomes a sheet that slides in from the left over a dimmed page, opened from the hamburger
@@ -87,6 +174,13 @@ on top (`.statusbar`, React `StatusBar`).
 - On a phone the status bar stays, with only the most important state item and the signature.
 
 ## 4. View patterns
+
+**One frame per region.** The regions are divided by single hairlines, and the view itself has no border, no card
+and no padding frame around its content: an editor, a canvas or a table sits straight on `bg-canvas`, edge to edge
+between the hairlines. Cards appear only *inside* a page (rows, tiles, settings groups), never as a box around the
+whole view. The view's title is the top-bar title: a page may open its sections with a heading (`.view-head`, h2),
+but a tool view (an editor, a canvas, a grid) gets no title bar of its own and no view switcher of its own; tabs and
+the sidebar sections do that job.
 
 **Page.** Scrolls inside `.shell__scroll--page`, content max 68rem, centred. A section starts with a Fraunces heading,
 one sentence of soft ink, and its controls on the right (`.view-head`).
@@ -140,7 +234,9 @@ label. Open or closed is remembered per panel. A conversation that the user work
 
 ## 6. The assistant
 
-Every app with AI has the same assistant, whether in a right panel or a left column:
+Every app with AI has the same assistant, whether in a right panel or a left column. Closed, it is the rightmost
+rail: the sparkles icon and the vertical label "Assistant". The rail is there from the first version, also while the
+assistant is still being built; until then its panel says in one sentence what it will do.
 
 - An opening sentence that says what it can do and that everything it does can be undone.
 - The user's messages in a sky-tint bubble, indented from the left. The assistant's messages are plain text beside a
@@ -236,7 +332,12 @@ this table because it is never translated.
 
 On top of the checklist in DESIGN_RULES.md:
 
-- [ ] Sidebar in the order brand, create, sections, pinned, recent, foot; collapses to a rail and to a sheet
+- [ ] The shell map is in the app's design notes, every slot filled or explained
+- [ ] The shell is the template's markup with the classes of `app.css`, not the app's own shell restyled
+- [ ] `audit-shell.mjs` says PASS in light and dark; screenshots at 1440 x 900 handed over beside `docs/reference/`
+- [ ] Sidebar in the order brand, create, sections (with Projects), pinned, recent, foot; nav items only; collapses to a rail and to a sheet
+- [ ] No frame around the view's content, no second title bar in the view
+- [ ] An app with AI shows the Assistant rail at the far right, also before the assistant works
 - [ ] Top bar: title (+ subtitle), then share, language, theme, avatar, in that order
 - [ ] One primary action per view; the create action and the send button are not blue buttons
 - [ ] Every panel closes from its header and reopens from its rail
@@ -245,5 +346,5 @@ On top of the checklist in DESIGN_RULES.md:
 - [ ] Colours the app had already determined are unchanged, and written down in its README
 - [ ] Empty states say what to do next
 - [ ] Labels fit in NL and FR as well as EN
-- [ ] Status bar present, with "Designed by CoachSteff" in English bottom right; hideable only in desktop apps (View > Status Bar)
+- [ ] Status bar present, ending with the signature snippet (mark, words, link; never typed text) bottom right; hideable only in desktop apps (View > Status Bar)
 - [ ] Settings and About exist, and About ends with the signature

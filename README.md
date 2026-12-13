@@ -130,7 +130,10 @@ words in EN, NL and FR.
 **Open [templates/index.html](templates/index.html)** for four working templates built from it: a canvas studio, an AI
 workspace, a library and settings with About. They are plain HTML on `components/html/app.css` and `app.js`, so they
 open from disk; serve the folder (`python3 -m http.server 4160`) for the full experience. Copy one as the starting
-point of a new app, or rebuild it with the React components.
+point of a new app; in React, write the same markup as JSX with the same class names, because the React components do
+not cover panels, rails, document lists or the assistant. Section 0 of the framework is the procedure: fill in the
+shell map, copy the template, run the shell audit (`node scripts/audit-shell.mjs <url>`, light and dark), and compare
+screenshots with [docs/reference/](docs/reference/).
 
 ## What is in here
 
@@ -150,6 +153,7 @@ components/
   html/designed-by.html  copy-paste signature
   html/app.css         app patterns: shell, sidebar, top bar, menus, panels, rails, lists, settings, assistant
   html/app.js          their behaviour (theme, language, collapse, menus, tabs, selection) and the lucide icons
+  html/shell-audit.js  checks in a rendered page that the app's shell is the template's shell
 ai-context/
   DESIGN_RULES.md      the blueprint for AI agents: paste it into every new project
   APP_FRAMEWORK.md     how an app is put together: regions, patterns, behaviour, standard words
@@ -157,9 +161,11 @@ ai-context/
   AGENTS.snippet.md    the section to add to a project's AGENTS.md or CLAUDE.md
 assets/brand/          CoachSteff logos (black, white, compound), icon, single-colour wordmark
 docs/index.html        live style guide
+docs/reference/        the templates at 1440 x 900, light and dark: what an app shell looks like
 templates/             four app templates: canvas studio, AI workspace, library, settings
 scripts/check.mjs      token and contrast check (npm run check)
 scripts/add-to-project.mjs  puts the AI rules into a project
+scripts/audit-shell.mjs  runs the shell audit on a running app, light and dark, with screenshots (npm run audit -- <url>)
 ```
 
 ## Use it in a new project
@@ -236,7 +242,8 @@ CDN in production for EU privacy reasons. `docs/index.html` shows every class in
 
 After step 1 the project has `DESIGN_RULES.md`, a `.cursorrules` pointer, and a Design section in `AGENTS.md` or
 `CLAUDE.md`. Start your first prompt with: *"Follow DESIGN_RULES.md."* The rules end with a checklist the agent runs
-before handing a screen over.
+before handing a screen over. For an app, say *"Follow APP_FRAMEWORK.md section 0"*: the agent fills in the shell
+map, copies the template's markup and is done only when the shell audit passes.
 
 ### An existing app that carries a copy of the tokens
 
