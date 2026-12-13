@@ -18,6 +18,7 @@
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/github/license/CoachSteff/designed-by-coachsteff?color=659E2E"></a>
   <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
   <a href="https://semver.org"><img alt="Semantic Versioning" src="https://img.shields.io/badge/semver-2.0.0-393939"></a>
+  <a href="https://github.com/CoachSteff/designed-by-coachsteff/actions/workflows/check.yml"><img alt="Check" src="https://img.shields.io/github/actions/workflow/status/CoachSteff/designed-by-coachsteff/check.yml?branch=main&label=check"></a>
   <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
   <br>
   <a href="#approved-contrast-exceptions"><img alt="Contrast: WCAG 2 AA checked" src="https://img.shields.io/badge/contrast-WCAG%202%20AA%20checked-659E2E"></a>
