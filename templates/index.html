@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>App templates — Designed by CoachSteff</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!-- Template preview only. In production, self-host Inter and Fraunces (see ai-context/DESIGN_RULES.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+</head>
+<body>
+<header class="hero" style="padding-bottom: var(--space-8);">
+  <div class="container">
+    <p class="eyebrow">Designed by CoachSteff</p>
+    <h1>App templates</h1>
+    <span class="sig-rule"></span>
+    <p class="lead">Four starting points for a CoachSteff app, each built from the same shell and the same patterns. Open one, switch light and dark, collapse the sidebar, open the menus, shrink the window. The rules behind them are in <code>ai-context/APP_FRAMEWORK.md</code>.</p>
+  </div>
+</header>
+<section class="section section--tint">
+  <div class="container">
+    <div class="card-grid">
+      <a class="tile" href="canvas-studio.html"><span class="tile__preview"><svg class="i i--lg" data-i="network"></svg></span>
+        <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="target"></svg>Like Future Thinking Studio</span><h3>Canvas studio</h3>
+        <p>A canvas with a floating toolbar, zoom and one primary action. Properties and assistant panels that fold into rails, a results drawer.</p></span></a>
+      <a class="tile" href="workspace.html"><span class="tile__preview"><svg class="i i--lg" data-i="inbox"></svg></span>
+        <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="sparkles"></svg>Like Marisou</span><h3>AI workspace</h3>
+        <p>A conversation beside the work, document tabs, an inbox with status filters, global search and a status bar. In Flemish.</p></span></a>
+      <a class="tile" href="library.html"><span class="tile__preview"><svg class="i i--lg" data-i="folder"></svg></span>
+        <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="layers"></svg>Collections</span><h3>Library</h3>
+        <p>Folder tiles, a list with selection, a bulk bar, an undo toast for one item and a confirm dialog for many.</p></span></a>
+      <a class="tile" href="settings.html"><span class="tile__preview"><svg class="i i--lg" data-i="settings"></svg></span>
+        <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="sliders"></svg>Every app</span><h3>Settings and About</h3>
+        <p>Grouped settings that apply at once, an account section, and the About page that ends with the signature.</p></span></a>
+    </div>
+  </div>
+</section>
+<footer class="footer"><div class="container footer__row">
+  <fieldset class="segmented segmented--icons" aria-label="Theme"><button type="button" data-theme-set="system" aria-label="Follow the system"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Light"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Dark"><svg class="i" data-i="moon"></svg></button></fieldset>
+  <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener"><svg data-i="coachsteff"></svg><span>Designed by CoachSteff</span></a>
+</div></footer>
+<script src="../components/html/app.js"></script>
+</body>
+</html>

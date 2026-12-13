@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Designed by CoachSteff — Style guide</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!-- Style guide only. In production, self-host the fonts (see ai-context/DESIGN_RULES.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+<style>
+  /* Style-guide chrome only, not part of the system */
+  .sg-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sw { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-sm); }
+  .sw__chip { height: 64px; }
+  .sw__meta { padding: var(--space-2) var(--space-3); background: var(--color-surface); }
+  .sw__meta code { color: var(--color-ink-soft); font-size: var(--text-xs); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .sg-label { color: var(--color-ink-faint); font-size: var(--text-sm); margin: var(--space-8) 0 var(--space-3); }
+  .theme-bar { position: fixed; top: 12px; right: 12px; z-index: 10; }
+  .mini-app { height: 320px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+  .mini-app .app { height: 100%; }
+  .grad { height: 40px; border-radius: var(--radius-md); }
+</style>
+</head>
+<body>
+<fieldset class="segmented theme-bar" aria-label="Theme">
+  <button type="button" data-t="system">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button>
+</fieldset>
+
+<header class="hero">
+  <div class="container">
+    <a class="site-logo" href="https://coachsteff.live" aria-label="CoachSteff" style="margin-bottom: var(--space-8)">
+      <img class="logo-on-light" src="../assets/brand/coachsteff-logo-black.svg" alt="CoachSteff"><img class="logo-on-dark" src="../assets/brand/coachsteff-logo-white.svg" alt="CoachSteff">
+    </a>
+    <p class="eyebrow">Design language</p>
+    <h1>Designed by CoachSteff</h1>
+    <span class="sig-rule" aria-hidden="true"></span>
+    <p class="lead">Warm paper, honest ink, and one signature blue. Calm, direct and human: every screen should feel like a well-made notebook, not a cockpit.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#palette">See the palette</a>
+      <a class="btn btn--secondary" href="#components">Components</a>
+      <a class="btn btn--secondary" href="../templates/index.html">App templates</a>
+    </div>
+  </div>
+</header>
+
+<section class="section section--tint" id="palette">
+  <div class="container">
+    <p class="eyebrow">Colour</p>
+    <h2>One accent, warm neutrals, one meaning per colour</h2>
+    <div class="sg-grid">
+      <div class="sw"><div class="sw__chip" style="background:var(--color-signature)"></div><div class="sw__meta">Signature #00BFFF<br><code>--color-signature</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-signature-strong)"></div><div class="sw__meta">Signature strong<br><code>--color-signature-strong</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-signature-soft)"></div><div class="sw__meta">Sky tint<br><code>--color-signature-soft</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-paper)"></div><div class="sw__meta">Paper<br><code>--color-paper</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-paper-alt)"></div><div class="sw__meta">Paper alt<br><code>--color-paper-alt</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-surface)"></div><div class="sw__meta">Surface<br><code>--color-surface</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-border)"></div><div class="sw__meta">Border<br><code>--color-border</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-border-strong)"></div><div class="sw__meta">Border strong<br><code>--color-border-strong</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-ink)"></div><div class="sw__meta">Ink<br><code>--color-ink</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-ink-soft)"></div><div class="sw__meta">Ink soft<br><code>--color-ink-soft</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-ink-faint)"></div><div class="sw__meta">Ink faint<br><code>--color-ink-faint</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-crimson)"></div><div class="sw__meta">Crimson · failed<br><code>--color-crimson</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-purple)"></div><div class="sw__meta">Purple · agent<br><code>--color-purple</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-orange)"></div><div class="sw__meta">Orange · active<br><code>--color-orange</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-leaf)"></div><div class="sw__meta">Leaf · live<br><code>--color-leaf</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-sunflower)"></div><div class="sw__meta">Sunflower · queued<br><code>--color-sunflower</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-lime)"></div><div class="sw__meta">Lime · idea<br><code>--color-lime</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-success)"></div><div class="sw__meta">Success<br><code>--color-success</code></div></div>
+      <div class="sw"><div class="sw__chip" style="background:var(--color-error)"></div><div class="sw__meta">Error<br><code>--color-error</code></div></div>
+    </div>
+    <p class="sg-label">Gradients (white text on top; use sparingly, never behind body copy)</p>
+    <div class="grad" style="background:var(--gradient-organic)"></div>
+    <div class="grad" style="background:var(--gradient-technic); margin-top: var(--space-3)"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Type</p>
+    <h1 style="margin-bottom:var(--space-2)">Fraunces headings, 36 to 68 px</h1>
+    <h2>Section heading, 28 px</h2>
+    <h3>Card title, 22 px</h3>
+    <p class="lead">Lead paragraph in Inter, 18 px, ink-soft.</p>
+    <p>Body copy in Inter, 16 px on a 1.6 line height, never wider than 68 characters. <a href="#">Links are signature blue</a> with a thin underline.</p>
+    <p class="section-label">Section label, 12 px uppercase</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="components">
+  <div class="container">
+    <p class="eyebrow">Components</p>
+    <h2>Website density</h2>
+    <div class="row">
+      <button class="btn btn--primary">Primary</button>
+      <button class="btn btn--secondary">Secondary</button>
+      <button class="btn btn--primary" disabled>Disabled</button>
+    </div>
+    <div class="ladder">
+      <article class="card"><span class="tier-badge">Explore</span><h3 class="card__title">Card</h3><p>16 px corners, 32 px padding, hairline border, soft shadow.</p></article>
+      <article class="card card--feature"><span class="tier-badge">Featured</span><h3 class="card__title">Feature card</h3><p>Stronger border and a deeper shadow: one per view.</p></article>
+      <article class="card"><div class="callout"><p>A callout: the honest, human note on the sky tint.</p></div></article>
+    </div>
+    <form class="form" style="margin-top: var(--space-8)" onsubmit="return false">
+      <div class="field"><label class="label" for="n">Name</label><input class="input" id="n" placeholder="Your name"></div>
+      <div class="field"><label class="label" for="m">Message</label><textarea class="textarea" id="m"></textarea></div>
+      <label class="checkbox"><input type="checkbox" checked> Keep me posted</label>
+      <p class="form__ok">Thanks, that is on its way.</p>
+    </form>
+
+    <h2 style="margin-top: var(--space-16)">App density</h2>
+    <div class="row">
+      <button class="btn btn--primary btn--sm">Run</button>
+      <button class="btn btn--quiet btn--sm">Quiet</button>
+      <button class="btn btn--danger btn--sm">Delete</button>
+      <input class="input input--sm" style="width: 14rem" placeholder="Search">
+      <fieldset class="segmented" aria-label="View"><button type="button" aria-pressed="true">WEEK</button><button type="button">MONTH</button></fieldset>
+    </div>
+    <div class="row">
+      <span class="badge">Brand</span><span class="badge badge--live">Live</span><span class="badge badge--queued">Queued</span>
+      <span class="badge badge--active">Active</span><span class="badge badge--failed">Failed</span><span class="badge badge--agent">Agent</span><span class="badge badge--neutral">Draft</span>
+    </div>
+    <div class="row">
+      <span class="status status--live">Connected</span><span class="status status--queued">Waiting</span><span class="status status--failed">Offline</span><span class="status status--agent">Agent working</span>
+    </div>
+    <div class="mini-app" style="display: flex; flex-direction: column;">
+      <div class="app" style="flex: 1; min-height: 0; height: auto;">
+        <aside class="app__sidebar" style="padding: var(--space-2)">
+          <div style="padding: var(--space-3) var(--space-2); font-family: var(--font-display); font-weight: 600">Studio</div>
+          <a class="nav-item" href="#" aria-current="page">Overview</a>
+          <a class="nav-item" href="#">Plan</a>
+          <a class="nav-item" href="#">Results</a>
+        </aside>
+        <div class="app__main">
+          <header class="app__topbar"><h1>Overview</h1><span class="status status--live" style="margin-left:auto">Live</span></header>
+          <div class="app__content"><article class="card card--app"><p class="section-label">This week</p><p style="margin:0">App cards: 16 px corners, 16 px padding.</p></article></div>
+        </div>
+      </div>
+      <footer class="statusbar" aria-label="Status"><span class="statusbar__item" data-state="live">Connected</span><span class="statusbar__spacer"></span><a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener">
+  <svg viewBox="0 0 562 562" fill="currentColor" aria-hidden="true"><path d="M336.39,34.08c3.16,0,5.94.5,8.32,1.48,2.38.99,4.2,2.38,5.49,4.16,1.28,1.78,1.88,3.76,1.78,5.94s-1.14,4.46-3.12,6.83c-4.16,5.75-7.82,11.24-10.99,16.48-3.17,5.25-5.94,10.65-8.32,16.19-2.38,5.55-4.41,11.34-6.09,17.37-1.68,6.04-3.12,12.62-4.31,19.75-.99,4.95-1.78,13.71-2.37,26.28-.59,12.58-1.14,27.08-1.63,43.51-.5,16.44-.99,33.81-1.48,52.12-.5,18.32-.94,35.59-1.34,51.83,11.09-3.16,21.78-7.67,32.08-13.51,10.29-5.84,19.8-14.6,28.51-26.28,1.98-2.77,3.86-4.46,5.64-5.05,1.78-.59,3.07-.3,3.86.89.79,1.19.99,3.12.59,5.79s-1.59,5.89-3.56,9.65c-3.76,6.93-8.12,12.87-13.07,17.82-4.95,4.95-10.35,9.21-16.19,12.77s-12.03,6.64-18.56,9.21c-6.53,2.58-13.17,4.85-19.9,6.83-.39,11.49-.74,21.44-1.03,29.85-.3,8.42-.64,14.51-1.03,18.27-2.16,19.8-6.23,36.93-12.21,51.38-5.99,14.45-13.02,26.28-21.11,35.49s-16.69,15.79-25.8,19.75-17.82,5.35-26.14,4.16c-11.09-1.78-20-5.89-26.73-12.33-6.73-6.44-11.63-14.11-14.7-23.02s-4.46-18.66-4.16-29.25c.3-10.59,1.93-21.04,4.9-31.33,4.35-14.45,9.95-26.08,16.78-34.9,6.83-8.81,14.4-15.79,22.72-20.94s17.23-8.96,26.73-11.43,19.2-4.6,29.11-6.39c0-14.06-.1-28.51-.3-43.36-.2-14.85-.25-29.8-.15-44.85s.44-30.04,1.03-45c.59-14.95,1.77-29.55,3.54-43.81,2.16-19.01,5.54-34.55,10.15-46.63,4.61-12.07,9.57-21.48,14.88-28.22,5.31-6.73,10.54-11.33,15.69-13.81,5.15-2.47,9.3-3.71,12.47-3.71l.02.02ZM227.39,445.43c9.9-2.58,18.07-7.48,24.5-14.7,6.43-7.23,11.53-16.24,15.29-27.03s6.48-23.02,8.17-36.68c1.68-13.66,2.82-28.41,3.42-44.25-9.5,2.38-18.66,5.15-27.47,8.32s-16.98,7.28-24.5,12.33c-7.53,5.05-14.16,11.34-19.9,18.86-5.75,7.53-10.1,17.03-13.07,28.51-.79,2.97-1.39,6.68-1.78,11.14-.4,4.46-.4,8.96,0,13.51.39,4.55,1.34,9.01,2.82,13.37,1.48,4.35,3.61,8.02,6.39,10.99,2.77,2.97,6.28,5.1,10.54,6.39s9.45,1.04,15.59-.74v-.02Z"/></svg>
+  <span>Designed by CoachSteff</span>
+</a></footer>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <span>The CoachSteff design system. Change tokens here, nowhere else.</span>
+    <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener">
+  <svg viewBox="0 0 562 562" fill="currentColor" aria-hidden="true"><path d="M336.39,34.08c3.16,0,5.94.5,8.32,1.48,2.38.99,4.2,2.38,5.49,4.16,1.28,1.78,1.88,3.76,1.78,5.94s-1.14,4.46-3.12,6.83c-4.16,5.75-7.82,11.24-10.99,16.48-3.17,5.25-5.94,10.65-8.32,16.19-2.38,5.55-4.41,11.34-6.09,17.37-1.68,6.04-3.12,12.62-4.31,19.75-.99,4.95-1.78,13.71-2.37,26.28-.59,12.58-1.14,27.08-1.63,43.51-.5,16.44-.99,33.81-1.48,52.12-.5,18.32-.94,35.59-1.34,51.83,11.09-3.16,21.78-7.67,32.08-13.51,10.29-5.84,19.8-14.6,28.51-26.28,1.98-2.77,3.86-4.46,5.64-5.05,1.78-.59,3.07-.3,3.86.89.79,1.19.99,3.12.59,5.79s-1.59,5.89-3.56,9.65c-3.76,6.93-8.12,12.87-13.07,17.82-4.95,4.95-10.35,9.21-16.19,12.77s-12.03,6.64-18.56,9.21c-6.53,2.58-13.17,4.85-19.9,6.83-.39,11.49-.74,21.44-1.03,29.85-.3,8.42-.64,14.51-1.03,18.27-2.16,19.8-6.23,36.93-12.21,51.38-5.99,14.45-13.02,26.28-21.11,35.49s-16.69,15.79-25.8,19.75-17.82,5.35-26.14,4.16c-11.09-1.78-20-5.89-26.73-12.33-6.73-6.44-11.63-14.11-14.7-23.02s-4.46-18.66-4.16-29.25c.3-10.59,1.93-21.04,4.9-31.33,4.35-14.45,9.95-26.08,16.78-34.9,6.83-8.81,14.4-15.79,22.72-20.94s17.23-8.96,26.73-11.43,19.2-4.6,29.11-6.39c0-14.06-.1-28.51-.3-43.36-.2-14.85-.25-29.8-.15-44.85s.44-30.04,1.03-45c.59-14.95,1.77-29.55,3.54-43.81,2.16-19.01,5.54-34.55,10.15-46.63,4.61-12.07,9.57-21.48,14.88-28.22,5.31-6.73,10.54-11.33,15.69-13.81,5.15-2.47,9.3-3.71,12.47-3.71l.02.02ZM227.39,445.43c9.9-2.58,18.07-7.48,24.5-14.7,6.43-7.23,11.53-16.24,15.29-27.03s6.48-23.02,8.17-36.68c1.68-13.66,2.82-28.41,3.42-44.25-9.5,2.38-18.66,5.15-27.47,8.32s-16.98,7.28-24.5,12.33c-7.53,5.05-14.16,11.34-19.9,18.86-5.75,7.53-10.1,17.03-13.07,28.51-.79,2.97-1.39,6.68-1.78,11.14-.4,4.46-.4,8.96,0,13.51.39,4.55,1.34,9.01,2.82,13.37,1.48,4.35,3.61,8.02,6.39,10.99,2.77,2.97,6.28,5.1,10.54,6.39s9.45,1.04,15.59-.74v-.02Z"/></svg>
+  <span>Designed by CoachSteff</span>
+</a>
+  </div>
+</footer>
+
+<script>
+  const bar = document.querySelector('.theme-bar');
+  const mark = () => { const t = document.documentElement.dataset.theme || 'system'; bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t))); };
+  bar.addEventListener('click', (e) => {
+    const t = e.target.dataset.t; if (!t) return;
+    if (t === 'system') { delete document.documentElement.dataset.theme; localStorage.removeItem('cs-theme'); }
+    else { document.documentElement.dataset.theme = t; localStorage.setItem('cs-theme', t); }
+    mark();
+  });
+  mark();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" font-family="Inter, -apple-system, Segoe UI, sans-serif">
+<rect width="100%" height="100%" fill="#FBF9F6"/>
+<text x="10" y="24" font-size="13" font-weight="700" fill="#1B1A17" letter-spacing="0.5">LIGHT</text>
+<rect x="10" y="36" width="100" height="64" rx="10" fill="#00BFFF" stroke="#E6DFD4"/>
+<text x="10" y="116" font-size="12" font-weight="600" fill="#1B1A17">Signature</text>
+<text x="10" y="131" font-size="11" fill="#524C42">#00BFFF</text>
+<rect x="120" y="36" width="100" height="64" rx="10" fill="#0A9BD4" stroke="#E6DFD4"/>
+<text x="120" y="116" font-size="12" font-weight="600" fill="#1B1A17">Signature strong</text>
+<text x="120" y="131" font-size="11" fill="#524C42">#0A9BD4</text>
+<rect x="230" y="36" width="100" height="64" rx="10" fill="#E3F4FB" stroke="#E6DFD4"/>
+<text x="230" y="116" font-size="12" font-weight="600" fill="#1B1A17">Sky tint</text>
+<text x="230" y="131" font-size="11" fill="#524C42">#E3F4FB</text>
+<rect x="340" y="36" width="100" height="64" rx="10" fill="#FBF9F6" stroke="#E6DFD4"/>
+<text x="340" y="116" font-size="12" font-weight="600" fill="#1B1A17">Paper</text>
+<text x="340" y="131" font-size="11" fill="#524C42">#FBF9F6</text>
+<rect x="450" y="36" width="100" height="64" rx="10" fill="#F0EBE2" stroke="#E6DFD4"/>
+<text x="450" y="116" font-size="12" font-weight="600" fill="#1B1A17">Paper alt</text>
+<text x="450" y="131" font-size="11" fill="#524C42">#F0EBE2</text>
+<rect x="560" y="36" width="100" height="64" rx="10" fill="#FFFFFF" stroke="#E6DFD4"/>
+<text x="560" y="116" font-size="12" font-weight="600" fill="#1B1A17">Surface</text>
+<text x="560" y="131" font-size="11" fill="#524C42">#FFFFFF</text>
+<rect x="670" y="36" width="100" height="64" rx="10" fill="#E6DFD4" stroke="#E6DFD4"/>
+<text x="670" y="116" font-size="12" font-weight="600" fill="#1B1A17">Border</text>
+<text x="670" y="131" font-size="11" fill="#524C42">#E6DFD4</text>
+<rect x="780" y="36" width="100" height="64" rx="10" fill="#1B1A17" stroke="#E6DFD4"/>
+<text x="780" y="116" font-size="12" font-weight="600" fill="#1B1A17">Ink</text>
+<text x="780" y="131" font-size="11" fill="#524C42">#1B1A17</text>
+<rect x="890" y="36" width="100" height="64" rx="10" fill="#524C42" stroke="#E6DFD4"/>
+<text x="890" y="116" font-size="12" font-weight="600" fill="#1B1A17">Ink soft</text>
+<text x="890" y="131" font-size="11" fill="#524C42">#524C42</text>
+<rect x="1000" y="36" width="100" height="64" rx="10" fill="#8A8378" stroke="#E6DFD4"/>
+<text x="1000" y="116" font-size="12" font-weight="600" fill="#1B1A17">Ink faint</text>
+<text x="1000" y="131" font-size="11" fill="#524C42">#8A8378</text>
+<rect x="0" y="146" width="100%" height="136" fill="#2B2B2B"/>
+<text x="10" y="170" font-size="13" font-weight="700" fill="#FBF9F6" letter-spacing="0.5">DARK</text>
+<rect x="10" y="182" width="100" height="64" rx="10" fill="#00BFFF" stroke="#575757"/>
+<text x="10" y="262" font-size="11" fill="#C2BDB6">#00BFFF</text>
+<rect x="120" y="182" width="100" height="64" rx="10" fill="#0A9BD4" stroke="#575757"/>
+<text x="120" y="262" font-size="11" fill="#C2BDB6">#0A9BD4</text>
+<rect x="230" y="182" width="100" height="64" rx="10" fill="#1E4250" stroke="#575757"/>
+<text x="230" y="262" font-size="11" fill="#C2BDB6">#1E4250</text>
+<rect x="340" y="182" width="100" height="64" rx="10" fill="#393939" stroke="#575757"/>
+<text x="340" y="262" font-size="11" fill="#C2BDB6">#393939</text>
+<rect x="450" y="182" width="100" height="64" rx="10" fill="#2B2B2B" stroke="#575757"/>
+<text x="450" y="262" font-size="11" fill="#C2BDB6">#2B2B2B</text>
+<rect x="560" y="182" width="100" height="64" rx="10" fill="#474747" stroke="#575757"/>
+<text x="560" y="262" font-size="11" fill="#C2BDB6">#474747</text>
+<rect x="670" y="182" width="100" height="64" rx="10" fill="#575757" stroke="#575757"/>
+<text x="670" y="262" font-size="11" fill="#C2BDB6">#575757</text>
+<rect x="780" y="182" width="100" height="64" rx="10" fill="#FBF9F6" stroke="#575757"/>
+<text x="780" y="262" font-size="11" fill="#C2BDB6">#FBF9F6</text>
+<rect x="890" y="182" width="100" height="64" rx="10" fill="#C2BDB6" stroke="#575757"/>
+<text x="890" y="262" font-size="11" fill="#C2BDB6">#C2BDB6</text>
+<rect x="1000" y="182" width="100" height="64" rx="10" fill="#9E978D" stroke="#575757"/>
+<text x="1000" y="262" font-size="11" fill="#C2BDB6">#9E978D</text>
+<text x="10" y="306" font-size="13" font-weight="700" fill="#1B1A17" letter-spacing="0.5">STATES (SAME IN BOTH MODES)</text>
+<rect x="10" y="318" width="100" height="64" rx="10" fill="#A61C38" stroke="#E6DFD4"/>
+<text x="10" y="398" font-size="12" font-weight="600" fill="#1B1A17">Crimson · failed</text>
+<text x="10" y="413" font-size="11" fill="#524C42">#A61C38</text>
+<rect x="120" y="318" width="100" height="64" rx="10" fill="#7E00FF" stroke="#E6DFD4"/>
+<text x="120" y="398" font-size="12" font-weight="600" fill="#1B1A17">Purple · agent</text>
+<text x="120" y="413" font-size="11" fill="#524C42">#7E00FF</text>
+<rect x="230" y="318" width="100" height="64" rx="10" fill="#F37A21" stroke="#E6DFD4"/>
+<text x="230" y="398" font-size="12" font-weight="600" fill="#1B1A17">Orange · active</text>
+<text x="230" y="413" font-size="11" fill="#524C42">#F37A21</text>
+<rect x="340" y="318" width="100" height="64" rx="10" fill="#659E2E" stroke="#E6DFD4"/>
+<text x="340" y="398" font-size="12" font-weight="600" fill="#1B1A17">Leaf · live</text>
+<text x="340" y="413" font-size="11" fill="#524C42">#659E2E</text>
+<rect x="450" y="318" width="100" height="64" rx="10" fill="#FFCC01" stroke="#E6DFD4"/>
+<text x="450" y="398" font-size="12" font-weight="600" fill="#1B1A17">Sunflower · queued</text>
+<text x="450" y="413" font-size="11" fill="#524C42">#FFCC01</text>
+<rect x="560" y="318" width="100" height="64" rx="10" fill="#AED002" stroke="#E6DFD4"/>
+<text x="560" y="398" font-size="12" font-weight="600" fill="#1B1A17">Lime · idea</text>
+<text x="560" y="413" font-size="11" fill="#524C42">#AED002</text>
+</svg>

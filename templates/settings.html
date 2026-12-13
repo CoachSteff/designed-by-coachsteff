@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Settings — CoachSteff app template</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!--
+  TEMPLATE: settings (pattern source: Future Thinking Studio, Settings).
+  Grouped nav on the left (title + one-line description), one section at a time on the right: a Fraunces
+  heading, a sentence, and cards of rows (what it is, what it does, the control on the right).
+  Settings apply at once; there is no Save button. About always ends with the "Designed by CoachSteff" card.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+</head>
+<body>
+<!--
+  TEMPLATE: library (pattern source: Future Thinking Studio, Projects).
+  Folder tiles for starters, then "My models": a list with a checkbox per row, row actions, a bulk bar that
+  appears when something is selected, and a confirmation dialog for permanent deletion of several items.
+  A single delete uses an undo toast instead of a dialog. The assistant is folded into its rail.
+-->
+<div class="shell">
+
+  <nav class="sidebar" aria-label="Main">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html" title="Expand sidebar">
+        <span class="brand__mark"><svg class="i" data-i="target"></svg></span>
+        <span class="brand__text"><span class="brand__name">Product Name</span><span class="brand__sub">Studio <span class="stage">Beta</span></span></span>
+      </a>
+      <button class="icon-btn" type="button" data-toggle="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar (Cmd+\)"><svg class="i" data-i="panel-left"></svg></button>
+    </div>
+
+    <div class="sidebar__scroll">
+      <a class="nav-item nav-item--create" href="#" title="New model"><svg class="i" data-i="plus"></svg><span class="nav-item__label">New model</span></a>
+      <hr>
+      <a class="nav-item" href="library.html" title="Projects"><svg class="i" data-i="folder"></svg><span class="nav-item__label">Projects</span></a>
+      <hr>
+      <a class="nav-item" href="#" title="Driving forces"><svg class="i" data-i="target"></svg><span class="nav-item__label">Driving forces</span></a>
+      <a class="nav-item" href="#" title="Models"><svg class="i" data-i="network"></svg><span class="nav-item__label">Models</span></a>
+      <a class="nav-item" href="#" title="Scenarios"><svg class="i" data-i="grid"></svg><span class="nav-item__label">Scenarios</span></a>
+      <a class="nav-item" href="#" title="Wind tunnel"><svg class="i" data-i="wind"></svg><span class="nav-item__label">Wind tunnel</span></a>
+      <a class="nav-item" href="#" title="Presentation"><svg class="i" data-i="presentation"></svg><span class="nav-item__label">Presentation</span></a>
+
+      <p class="section-label">Pinned</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Freelance</a><span class="unread" title="Open"></span>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Freelance"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Social media marketing core loop</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Social media marketing core loop"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Shifting the burden</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Shifting the burden"><svg class="i" data-i="more"></svg></button></div>
+
+      <p class="section-label">Recent</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Team dynamics with or without a facilitator</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Team dynamics"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Growth and burn-out in a small team</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Growth and burn-out"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Tragedy of the commons</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Tragedy of the commons"><svg class="i" data-i="more"></svg></button></div>
+    </div>
+
+    <div class="sidebar__foot">
+      <a class="nav-item" href="#" target="_blank" rel="noopener" title="Documentation"><svg class="i" data-i="book"></svg><span class="nav-item__label">Documentation</span><svg class="i ext" data-i="external"></svg></a>
+      <a class="nav-item" href="settings.html" aria-current="page" title="Settings"><svg class="i" data-i="settings"></svg><span class="nav-item__label">Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" type="button" data-toggle="sidebar" aria-label="Open menu"><svg class="i" data-i="menu"></svg></button>
+      <div class="topbar__title"><h1>Settings</h1><span class="topbar__sub">Appearance, language, diagram, export and info.</span></div>
+      <div class="topbar__actions">
+        <button class="btn btn--quiet btn--sm" type="button" data-menu="share-menu" aria-expanded="false"><svg class="i" data-i="share"></svg><span class="hide-mobile">Share</span><svg class="i" data-i="chevron-down"></svg></button>
+        <fieldset class="segmented hide-mobile" aria-label="Language">
+          <button type="button" data-lang-set="nl">NL</button><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="fr">FR</button>
+        </fieldset>
+        <fieldset class="segmented segmented--icons hide-mobile" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Follow the system" title="Follow the system"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Light" title="Light"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" title="Dark"><svg class="i" data-i="moon"></svg></button>
+        </fieldset>
+        <button class="avatar" type="button" data-menu="account-menu" aria-expanded="false" aria-label="Account">SP</button>
+      </div>
+    </header>
+
+    <div class="shell__body">
+      <main class="shell__view">
+        <div class="shell__scroll shell__scroll--page">
+          <div class="settings">
+          <nav class="settings-nav" aria-label="Settings">
+            <p class="section-label">General</p>
+            <a href="#appearance"><strong>Appearance</strong><small>Light or dark, shadows and text size.</small></a>
+            <a href="#language"><strong>Language</strong><small>The language of the studio and the starter models.</small></a>
+            <p class="section-label">Modelling</p>
+            <a href="#diagram"><strong>Diagram</strong><small>How the arrows in the diagram are marked.</small></a>
+            <a href="#export"><strong>Exporting images</strong><small>Colours, shadows and copyright of exported images.</small></a>
+            <p class="section-label">Account</p>
+            <a href="#profile"><strong>Profile</strong><small>Your coachsteff.live account and plan.</small></a>
+            <p class="section-label">Info</p>
+            <a href="#about"><strong>About</strong><small>Version, licences and who made the studio.</small></a>
+          </nav>
+          <div>
+          <section class="settings-section" id="appearance" aria-labelledby="appearance-h">
+            <h2 id="appearance-h">Appearance</h2><p>Light or dark, shadows and text size.</p>
+            <div class="setting-group">
+              <div class="setting"><div class="setting__text"><strong>Theme</strong><p>Follow your computer, or choose light or dark yourself.</p></div><div class="setting__control"><fieldset class="segmented segmented--icons" aria-label="Theme"><button type="button" data-theme-set="system" aria-label="Follow the system" title="Follow the system"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Light" title="Light"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" title="Dark"><svg class="i" data-i="moon"></svg></button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Shadows</strong><p>A soft shadow under cards and variables.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Shadows"><button type="button">Off</button><button type="button" aria-pressed="true">On</button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Text size</strong><p>Larger text for presenting or reading at a distance.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Text size"><button type="button">S</button><button type="button" aria-pressed="true">M</button><button type="button">L</button></fieldset></div></div>
+            </div>
+          </section>
+          <section class="settings-section" id="language" aria-labelledby="language-h">
+            <h2 id="language-h">Language</h2><p>The language of the studio and the starter models.</p>
+            <div class="setting-group">
+              <div class="setting"><div class="setting__text"><strong>Studio language</strong><p>Menus, buttons and help text.</p></div><div class="setting__control"><fieldset class="segmented" aria-label="Language"><button type="button" data-lang-set="nl">NL</button><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="fr">FR</button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Starter models</strong><p>New starter models open in this language.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Starter language"><button type="button">NL</button><button type="button" aria-pressed="true">EN</button><button type="button">FR</button></fieldset></div></div>
+            </div>
+          </section>
+          <section class="settings-section" id="diagram" aria-labelledby="diagram-h">
+            <h2 id="diagram-h">Diagram</h2><p>How the arrows in the causal loop diagram are marked.</p>
+            <div class="setting-group">
+              <div class="setting"><div class="setting__text"><strong>Link markers</strong><p>Mark links as + and − or as same and opposite.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Link markers"><button type="button" aria-pressed="true">+ / −</button><button type="button">Same / opposite</button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Delays</strong><p>Show a double stripe on links that take time.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Delays"><button type="button">Off</button><button type="button" aria-pressed="true">On</button></fieldset></div></div>
+            </div>
+          </section>
+          <section class="settings-section" id="export" aria-labelledby="export-h">
+            <h2 id="export-h">Exporting images</h2><p>Colours, shadows and copyright of exported images.</p>
+            <div class="setting-group">
+              <div class="setting"><div class="setting__text"><strong>Colours</strong><p>Light for a white slide or a document, dark for a dark slide. The background stays transparent.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Export colours"><button type="button" aria-pressed="true">Light</button><button type="button">Dark</button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Shadows</strong><p>A soft shadow under variables and comment boxes.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Export shadows"><button type="button" aria-pressed="true">Off</button><button type="button">On</button></fieldset></div></div>
+              <div class="setting"><div class="setting__text"><strong>Copyright line</strong><p>"Product Name © CoachSteff.live" at the bottom of the image and in the file's details.</p></div><div class="setting__control"><fieldset class="segmented" data-single aria-label="Copyright line"><button type="button">Off</button><button type="button" aria-pressed="true">On</button></fieldset></div></div>
+            </div>
+          </section>
+          <section class="settings-section" id="profile" aria-labelledby="profile-h">
+            <h2 id="profile-h">Profile</h2><p>Your coachsteff.live account and plan.</p>
+            <div class="setting-group">
+              <div class="product"><span class="avatar avatar--lg">SP</span><div><h3 style="font-size: var(--text-lg);">Sam Peeters</h3><p>Leverage plan</p></div></div>
+              <div class="setting"><div class="setting__text"><strong>Account</strong><p>Change your name, email, password or plan on coachsteff.live.</p></div><div class="setting__control"><a href="#" target="_blank" rel="noopener">My account<svg class="i" data-i="external"></svg></a></div></div>
+              <div class="setting"><div class="setting__text"><strong>Sign out</strong><p>You stay signed in on your other devices.</p></div><div class="setting__control"><button class="btn btn--quiet btn--sm" type="button"><svg class="i" data-i="logout"></svg>Sign out</button></div></div>
+            </div>
+          </section>
+          <section class="settings-section" id="about" aria-labelledby="about-h">
+            <h2 id="about-h">About</h2><p>Version, licences and who made the studio.</p>
+            <div class="setting-group">
+              <div class="product"><span class="brand__mark"><svg class="i" data-i="target"></svg></span><div><h3>Product Name</h3><p>Version 0.23.0</p></div></div>
+            </div>
+            <div class="setting-group">
+              <div class="setting"><div class="setting__text"><strong>Source code</strong><p>Free to use and adapt; whoever offers a modified version shares the changes.</p></div><div class="setting__control"><a href="#" target="_blank" rel="noopener">AGPL-3.0-or-later<svg class="i" data-i="external"></svg></a></div></div>
+              <div class="setting"><div class="setting__text"><strong>Starter models and documentation</strong><p>Share and adapt, also commercially, with credit and under the same licence.</p></div><div class="setting__control"><a href="#" target="_blank" rel="noopener">CC BY-SA 4.0<svg class="i" data-i="external"></svg></a></div></div>
+              <div class="setting"><div class="setting__text"><strong>View the source</strong><p>The full code, the documentation and the version history.</p></div><div class="setting__control"><a href="#" target="_blank" rel="noopener">GitHub<svg class="i" data-i="external"></svg></a></div></div>
+            </div>
+            <div class="setting-group">
+              <div class="signed">
+                <img class="logo-on-light" src="../assets/brand/coachsteff-logo-black.svg" alt="CoachSteff"><img class="logo-on-dark" src="../assets/brand/coachsteff-logo-white.svg" alt="CoachSteff">
+                <h3>Designed by CoachSteff</h3>
+                <p>Product Name is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same.</p>
+                <a class="btn btn--quiet btn--sm" href="https://coachsteff.live" target="_blank" rel="noopener"><svg class="i" data-i="external"></svg>Visit coachsteff.live</a>
+              </div>
+            </div>
+          </section>
+          </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="statusbar" aria-label="Status">
+    <span class="statusbar__item" data-state="live">Changes are saved as you go</span>
+    <span class="statusbar__spacer"></span>
+    <span class="statusbar__item hide-mobile">Version 0.23.0</span>
+    <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener"><svg data-i="coachsteff"></svg><span>Designed by CoachSteff</span></a>
+  </footer>
+</div>
+
+<!-- Menus -->
+<div class="menu" id="share-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder"></svg>Open from my models</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="download"></svg>Save as file</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (SVG)</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (PNG)</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button" data-toast="Share link copied."><svg class="i" data-i="link"></svg>Copy share link</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="qr"></svg>Show QR code</button>
+</div>
+
+<div class="menu" id="doc-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pin"></svg>Pin</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pencil"></svg>Rename</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder-input"></svg>Move to project<span class="menu__trail"><svg class="i" data-i="chevron-right"></svg></span></button>
+  <hr class="menu__sep">
+  <button class="menu__item menu__item--danger" role="menuitem" type="button" data-toast="Freelance deleted." data-toast-undo><svg class="i" data-i="trash"></svg>Delete</button>
+</div>
+
+<div class="menu" id="account-menu" role="menu" hidden>
+  <div class="menu__head"><span class="avatar avatar--lg">SP</span><div><strong>Sam Peeters</strong><small>Leverage plan</small></div></div>
+  <a class="menu__item" role="menuitem" href="#" target="_blank" rel="noopener"><svg class="i" data-i="user"></svg>My account<span class="menu__trail"><svg class="i" data-i="external"></svg></span></a>
+  <a class="menu__item" role="menuitem" href="#"><svg class="i" data-i="book"></svg>Documentation</a>
+  <a class="menu__item" role="menuitem" href="settings.html"><svg class="i" data-i="settings"></svg>Settings</a>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="logout"></svg>Sign out</button>
+</div>
+
+<div class="toast" role="status" hidden><span data-toast-text></span><button type="button">Undo</button></div>
+
+<script src="../components/html/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Designed by CoachSteff — Tailwind v4 theme
+   Maps the brand tokens (variables.css) onto Tailwind utilities, so components
+   never hard-code a colour: bg-card, text-fg-soft, border-line, bg-brand …
+   Names differ from the brand tokens on purpose: a theme variable with the
+   same name as the token it points at would reference itself.
+
+   Good to know: Tailwind's own scales read the same variable names as the
+   brand tokens (--radius-*, --shadow-*, --text-*). variables.css sits outside
+   Tailwind's layers, so the brand values win: rounded-sm 6 px, rounded-md
+   10 px, rounded-lg 16 px, shadow-sm/md/lg are the warm brand shadows, and
+   text-xl/2xl/3xl/4xl are 22/28/36/48 px. That is how the Studios render.
+
+   Usage in a project's main CSS:
+     @import "tailwindcss";
+     @import "@fontsource-variable/inter";
+     @import "@fontsource-variable/fraunces";
+     @import "@coachsteff/designed-by-coachsteff/tokens/variables.css";
+     @import "@coachsteff/designed-by-coachsteff/tokens/theme.css";
+     @source "../node_modules/@coachsteff/designed-by-coachsteff/components/react";
+   ========================================================================== */
+
+@theme inline {
+  /* Fonts: the variable builds from @fontsource, with the token stacks behind */
+  --font-sans: "Inter Variable", var(--font-body);
+  --font-serif: "Fraunces Variable", var(--font-display);
+
+  /* Surfaces */
+  --color-canvas: var(--color-paper);
+  --color-canvas-alt: var(--color-paper-alt);
+  --color-card: var(--color-surface);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-strong);
+
+  /* Text */
+  --color-fg: var(--color-ink);
+  --color-fg-soft: var(--color-ink-soft);
+  --color-fg-faint: var(--color-ink-faint);
+
+  /* The one accent */
+  --color-brand: var(--color-signature);
+  --color-brand-strong: var(--color-signature-strong);
+  --color-brand-soft: var(--color-signature-soft);
+  --color-on-brand: var(--color-on-signature);
+
+  /* States: one meaning per colour */
+  --color-live: var(--state-live);
+  --color-queued: var(--state-queued);
+  --color-active: var(--state-active);
+  --color-failed: var(--state-failed);
+  --color-agent: var(--state-agent);
+  --color-idea: var(--state-idea);
+  --color-on-queued: var(--color-on-sunflower);
+  --color-ok: var(--color-success);
+  --color-bad: var(--color-error);
+
+  /* Motion */
+  --ease-brand: var(--ease);
+
+  /* Layout */
+  --container-page: var(--container-max);
+  --container-measure: var(--measure);
+}
+
+/* Same names as the brand tokens: `reference` emits no theme variable (which
+   would point at itself) and `inline` writes var(--token) into the utility. */
+@theme inline reference {
+  /* Supporting palette (fills; same in both modes): bg-crimson, bg-leaf … */
+  --color-crimson: var(--color-crimson);
+  --color-purple: var(--color-purple);
+  --color-lime: var(--color-lime);
+  --color-orange: var(--color-orange);
+  --color-leaf: var(--color-leaf);
+  --color-sunflower: var(--color-sunflower);
+
+  /* Shadows: soft, low, warm grey */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-menu: var(--shadow-menu);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: "Inter Variable", var(--font-body);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  ::selection {
+    background: var(--color-signature-soft);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Touch screens: every control is at least 44 by 44 px, and fields use 16 px
+   text so Safari does not zoom the page. Unlayered, so it beats utilities. */
+@media (pointer: coarse) {
+  :where(button, a[href], select, summary, [role="button"], [role="tab"], [role="option"], [role="switch"]),
+  :where(input:not([type="checkbox"], [type="radio"], [type="hidden"]), textarea) {
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
+  }
+  :where(input, textarea, select) {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* Reduced motion must beat every component's own timing, hence !important. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

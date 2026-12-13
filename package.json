@@ -1,0 +1,32 @@
+{
+  "name": "@coachsteff/designed-by-coachsteff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Designed by CoachSteff: design tokens, components and AI design rules for every CoachSteff site and app.",
+  "author": "Steff Vanhaverbeke",
+  "license": "UNLICENSED",
+  "repository": "github:CoachSteff/designed-by-coachsteff",
+  "type": "module",
+  "files": ["tokens", "components", "assets", "ai-context", "docs", "templates"],
+  "exports": {
+    "./react": "./components/react/index.ts",
+    "./tokens/*": "./tokens/*",
+    "./components/*": "./components/*",
+    "./assets/*": "./assets/*",
+    "./ai-context/*": "./ai-context/*"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "add": "node scripts/add-to-project.mjs"
+  },
+  "peerDependencies": {
+    "@fontsource-variable/fraunces": ">=5",
+    "@fontsource-variable/inter": ">=5",
+    "react": ">=18",
+    "tailwindcss": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "tailwindcss": { "optional": true }
+  }
+}

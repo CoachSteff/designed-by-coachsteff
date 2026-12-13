@@ -1,0 +1,3 @@
+This project follows the "Designed by CoachSteff" design language.
+Before writing or changing any UI, read DESIGN_RULES.md in the project root and follow it exactly.
+Use the tokens and components from @coachsteff/designed-by-coachsteff; never hard-code a colour, font, radius or shadow.

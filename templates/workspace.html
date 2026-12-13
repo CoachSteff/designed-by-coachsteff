@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Werkruimte — CoachSteff app template</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!-- Template preview only. In production, self-host Inter and Fraunces (see ai-context/DESIGN_RULES.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+</head>
+<body>
+<!--
+  TEMPLATE: AI workspace (pattern source: Marisou). In Flemish, to show the NL copy.
+  Sidebar with workspace switcher, sections with counts, capabilities, recent sessions. Top bar with global search.
+  A conversation panel on the LEFT of the work (the agent sits beside your documents), document tabs, an inbox
+  with status filters and neutral labels, and a status bar for the runtime.
+-->
+<div class="shell">
+
+  <nav class="sidebar" aria-label="Hoofdmenu">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html" title="Zijbalk openen">
+        <span class="brand__mark"><svg class="i" data-i="sparkles"></svg></span>
+        <span class="brand__text"><span class="brand__name">Product Name</span><span class="brand__sub">Atelier Noord</span></span>
+      </a>
+      <button class="icon-btn icon-btn--sm" type="button" data-menu="workspace-menu" data-menu-align="start" aria-expanded="false" aria-label="Werkruimte wisselen"><svg class="i" data-i="chevron-down"></svg></button>
+      <button class="icon-btn" type="button" data-toggle="sidebar" aria-label="Zijbalk inklappen" title="Zijbalk inklappen (Cmd+\)"><svg class="i" data-i="panel-left"></svg></button>
+    </div>
+
+    <div class="sidebar__scroll">
+      <a class="nav-item nav-item--create" href="#" title="Nieuwe sessie"><svg class="i" data-i="plus"></svg><span class="nav-item__label">Nieuwe sessie</span></a>
+      <hr>
+      <a class="nav-item" href="#" title="Start"><svg class="i" data-i="home"></svg><span class="nav-item__label">Start</span></a>
+      <a class="nav-item" href="#" aria-current="page" title="Inbox"><svg class="i" data-i="inbox"></svg><span class="nav-item__label">Inbox</span><span class="nav-item__count" aria-label="1 nieuw">1</span></a>
+      <a class="nav-item" href="#" title="Planning"><svg class="i" data-i="calendar"></svg><span class="nav-item__label">Planning</span></a>
+      <a class="nav-item" href="#" title="Projecten"><svg class="i" data-i="layers"></svg><span class="nav-item__label">Projecten</span></a>
+      <a class="nav-item" href="#" title="Bronnen"><svg class="i" data-i="folder"></svg><span class="nav-item__label">Bronnen</span></a>
+      <a class="nav-item" href="#" title="Apps"><svg class="i" data-i="apps"></svg><span class="nav-item__label">Apps</span><span class="badge">Preview</span></a>
+
+      <p class="section-label">Mogelijkheden</p>
+      <a class="nav-item" href="#" title="Agents"><svg class="i" data-i="bot"></svg><span class="nav-item__label">Agents</span></a>
+      <a class="nav-item" href="#" title="Geheugen"><svg class="i" data-i="memory"></svg><span class="nav-item__label">Geheugen</span></a>
+
+      <p class="section-label">Recent</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Planning januari 2027</a><span class="unread"></span>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="Meer voor Planning januari 2027"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Nieuwsbrief december</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="Meer voor Nieuwsbrief december"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Offerte Bakkerij Lindeblad</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="Meer voor Offerte Bakkerij Lindeblad"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Workshop kleur en contrast</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="Meer voor Workshop kleur en contrast"><svg class="i" data-i="more"></svg></button></div>
+    </div>
+
+    <div class="sidebar__foot">
+      <a class="nav-item" href="#" target="_blank" rel="noopener" title="Documentatie"><svg class="i" data-i="book"></svg><span class="nav-item__label">Documentatie</span><svg class="i ext" data-i="external"></svg></a>
+      <a class="nav-item" href="settings.html" title="Instellingen"><svg class="i" data-i="settings"></svg><span class="nav-item__label">Instellingen</span></a>
+    </div>
+  </nav>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" type="button" data-toggle="sidebar" aria-label="Menu openen"><svg class="i" data-i="menu"></svg></button>
+      <div class="topbar__title hide-mobile" style="flex: 0 0 auto;"><h1>Inbox</h1></div>
+      <span class="view-head__spacer"></span>
+      <label class="search topbar__search"><svg class="i" data-i="search"></svg><input type="search" placeholder="Zoek in Atelier Noord" aria-label="Zoeken"><span class="kbd hide-mobile">⌘K</span></label>
+      <span class="view-head__spacer hide-mobile"></span>
+      <div class="topbar__actions">
+        <fieldset class="segmented hide-mobile" aria-label="Taal">
+          <button type="button" data-lang-set="nl">NL</button><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="fr">FR</button>
+        </fieldset>
+        <fieldset class="segmented segmented--icons hide-mobile" aria-label="Thema">
+          <button type="button" data-theme-set="system" aria-label="Volg het systeem" title="Volg het systeem"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Licht" title="Licht"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Donker" title="Donker"><svg class="i" data-i="moon"></svg></button>
+        </fieldset>
+        <button class="icon-btn only-mobile" type="button" data-panel="conversation" aria-label="Gesprek openen"><svg class="i" data-i="message"></svg></button>
+        <button class="avatar" type="button" data-menu="account-menu" aria-expanded="false" aria-label="Account">SP</button>
+      </div>
+    </header>
+
+    <div class="shell__body">
+      <aside class="panel panel--wide panel--start" id="conversation" aria-label="Gesprek">
+        <div class="panel__head"><h2>Nieuw gesprek</h2>
+          <span class="badge badge--queued">Te doen</span>
+          <button class="icon-btn icon-btn--sm" type="button" aria-label="Hernoemen"><svg class="i" data-i="pencil"></svg></button>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close="conversation" aria-label="Gesprek verbergen"><svg class="i" data-i="chevron-left"></svg></button></div>
+        <div class="panel__body">
+          <div class="thread" id="thread">
+            <div class="msg msg--user"><div class="msg__body"><div class="msg__who">Jij <time>nu</time></div><p>Help mij een planning op te stellen voor januari 2027. Interview mij. Stel max. 3 vragen.</p></div></div>
+            <div class="msg"><span class="msg__avatar"><svg class="i" data-i="sparkles"></svg></span><div class="msg__body"><div class="msg__who">Assistent <time>nu</time></div>
+              <p>Laten we januari meteen overzichtelijk inrichten. Drie korte vragen:</p>
+              <ol><li><strong>Welke deadlines moeten in januari zeker af?</strong></li><li><strong>Wanneer ben je vrij rond Nieuwjaar?</strong></li><li><strong>Hoeveel tijd wil je per week vrijhouden voor losse vragen?</strong></li></ol>
+              <div class="msg__sources">Gebruikt geheugen:
+                <a class="source" href="#"><svg class="i" data-i="memory"></svg>Schrijf in je-vorm, kort en concreet</a>
+                <a class="source" href="#"><svg class="i" data-i="memory"></svg>Atelier Noord werkt vooral voor kleine zaken</a></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="panel__foot">
+          <form class="composer" data-thread="thread">
+            <textarea rows="2" placeholder="Schrijf een bericht. Gebruik @ om een agent te kiezen." aria-label="Bericht"></textarea>
+            <div class="composer__bar">
+              <button class="icon-btn icon-btn--sm" type="button" aria-label="Bestand toevoegen"><svg class="i" data-i="paperclip"></svg></button>
+              <span class="composer__hint">Enter om te sturen, Shift+Enter voor een nieuwe regel</span>
+              <button class="icon-btn icon-btn--brand" type="submit" aria-label="Versturen"><svg class="i" data-i="send"></svg></button>
+            </div>
+          </form>
+        </div>
+      </aside>
+      <div class="rails rails--start" hidden>
+        <button class="rail" type="button" data-panel="conversation" hidden><svg class="i" data-i="message"></svg><span>Gesprek</span></button>
+      </div>
+
+      <main class="shell__view">
+        <div class="tabs" role="tablist" aria-label="Open tabbladen">
+          <div class="tab-item"><button class="tab" role="tab" type="button" aria-selected="false" aria-controls="tab-start" tabindex="-1"><svg class="i" data-i="home"></svg>Start</button>
+            <button class="icon-btn icon-btn--sm tab__close" type="button" aria-label="Start sluiten"><svg class="i" data-i="x"></svg></button></div>
+          <div class="tab-item"><button class="tab" role="tab" type="button" aria-selected="true" aria-controls="tab-inbox"><svg class="i" data-i="inbox"></svg>Inbox</button>
+            <button class="icon-btn icon-btn--sm tab__close" type="button" aria-label="Inbox sluiten"><svg class="i" data-i="x"></svg></button></div>
+          <div class="tab-item"><button class="tab" role="tab" type="button" aria-selected="false" aria-controls="tab-planning" tabindex="-1"><svg class="i" data-i="calendar"></svg>Planning</button>
+            <button class="icon-btn icon-btn--sm tab__close" type="button" aria-label="Planning sluiten"><svg class="i" data-i="x"></svg></button></div>
+        </div>
+
+        <div class="shell__scroll" id="tab-start" role="tabpanel" hidden>
+          <div class="empty" style="margin-top: var(--space-16);"><strong>Goeiemorgen</strong><p>Begin een gesprek links, of open een sessie uit je inbox.</p></div>
+        </div>
+
+        <div class="shell__scroll" id="tab-inbox" role="tabpanel">
+          <div class="page">
+            <div class="view-head">
+              <h2>Inbox</h2>
+              <span class="view-head__spacer"></span>
+              <label class="search hide-mobile" style="width: 16rem;"><svg class="i" data-i="search"></svg><input type="search" placeholder="Sessies zoeken" aria-label="Sessies zoeken"></label>
+              <fieldset class="segmented segmented--icons" data-single aria-label="Weergave">
+                <button type="button" aria-pressed="true" aria-label="Lijst"><svg class="i" data-i="list"></svg></button><button type="button" aria-label="Bord"><svg class="i" data-i="columns"></svg></button>
+              </fieldset>
+              <button class="btn btn--primary btn--md" type="button"><svg class="i" data-i="plus"></svg>Nieuwe sessie</button>
+            </div>
+
+            <div class="chips" role="group" aria-label="Filter op status">
+              <span data-single style="display: contents;">
+                <button class="chip" type="button" aria-pressed="true">Alle <span class="chip__count">5</span></button>
+                <button class="chip" type="button">Backlog <span class="chip__count">1</span></button>
+                <button class="chip" type="button">Te doen <span class="chip__count">1</span></button>
+                <button class="chip" type="button">Bezig <span class="chip__count">1</span></button>
+                <button class="chip" type="button">Te beoordelen <span class="chip__count">1</span></button>
+                <button class="chip" type="button">Klaar <span class="chip__count">1</span></button>
+              </span>
+            </div>
+
+            <!-- App-defined colours (APP_FRAMEWORK.md section 8): label colours mirror Craft Agents. -->
+            <div class="list">
+              <div class="row"><div class="row__main"><a class="row__title" href="#">Welkom bij de demo</a><span class="row__sub">Hoi! Dit is een demo met verzonnen inhoud: de studio Atelier Noord, een paar notities en sessies.</span></div>
+                <span class="row__meta">1 min geleden</span><span class="status status--queued">Te doen</span></div>
+              <div class="row"><div class="row__main"><a class="row__title" href="#">Nieuwsbrief december</a><span class="row__sub">Prima, ik zet Schrijver meteen aan het werk. Je ziet de voortgang hieronder.</span><span class="row__tags"><span class="tag" style="--dot: var(--color-signature)">content</span></span></div>
+                <span class="badge badge--agent">1 te beoordelen</span><span class="row__meta">2 uur geleden</span><span class="status status--agent">Te beoordelen</span></div>
+              <div class="row"><div class="row__main"><a class="row__title" href="#">Offerte Bakkerij Lindeblad</a><span class="row__sub">Drie dingen zou ik zeker opnemen: wat je levert, hoe vaak je terugkoppelt en wanneer het klaar is.</span><span class="row__tags"><span class="tag" style="--dot: var(--color-leaf)">project</span><span class="tag" style="--dot: var(--color-crimson)">prioriteit</span></span></div>
+                <span class="row__meta">5 uur geleden</span><span class="status status--active">Bezig</span></div>
+              <div class="row"><div class="row__main"><a class="row__title" href="#">Workshop kleur en contrast</a><span class="row__tags"><span class="tag" style="--dot: var(--color-signature)">research</span></span></div>
+                <span class="row__meta">gisteren</span><span class="status">Backlog</span></div>
+              <div class="row"><div class="row__main"><a class="row__title" href="#">Moodboard afgewerkt</a><span class="row__sub">Het moodboard is goedgekeurd door de klant.</span><span class="row__tags"><span class="tag" style="--dot: var(--color-leaf)">project</span></span></div>
+                <span class="row__meta">3 dagen geleden</span><span class="status status--live">Klaar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shell__scroll" id="tab-planning" role="tabpanel" hidden>
+          <div class="page"><div class="view-head"><h2>Planning</h2><span class="view-head__spacer"></span>
+            <button class="btn btn--primary btn--md" type="button"><svg class="i" data-i="plus"></svg>Nieuwe geplande prompt</button></div>
+            <div class="empty"><strong>Nog niets gepland</strong><p>Plan een prompt die op een vast moment loopt, zoals een weekoverzicht elke maandag om 8 uur.</p></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="statusbar" aria-label="Status">
+    <span class="statusbar__item" data-state="live">Runtime verbonden</span>
+    <span class="statusbar__item">Geen activiteit</span>
+    <span class="statusbar__item hide-mobile">Atelier Noord</span>
+    <span class="statusbar__spacer"></span>
+    <span class="statusbar__item hide-mobile">v0.6.2</span>
+    <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener"><svg data-i="coachsteff"></svg><span>Designed by CoachSteff</span></a>
+  </footer>
+</div>
+
+<div class="menu" id="workspace-menu" role="menu" hidden>
+  <p class="section-label" style="padding: var(--space-2) 10px var(--space-1);">Werkruimtes</p>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="check"></svg>Atelier Noord</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="layers"></svg>Persoonlijk</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="plus"></svg>Nieuwe werkruimte</button>
+</div>
+
+<div class="menu" id="doc-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pin"></svg>Vastpinnen</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pencil"></svg>Naam wijzigen</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder-input"></svg>Verplaats naar project<span class="menu__trail"><svg class="i" data-i="chevron-right"></svg></span></button>
+  <hr class="menu__sep">
+  <button class="menu__item menu__item--danger" role="menuitem" type="button" data-toast="Sessie verwijderd." data-toast-undo><svg class="i" data-i="trash"></svg>Verwijderen</button>
+</div>
+
+<div class="menu" id="account-menu" role="menu" hidden>
+  <div class="menu__head"><span class="avatar avatar--lg">SP</span><div><strong>Sam Peeters</strong><small>Demo</small></div></div>
+  <a class="menu__item" role="menuitem" href="#" target="_blank" rel="noopener"><svg class="i" data-i="user"></svg>Mijn account<span class="menu__trail"><svg class="i" data-i="external"></svg></span></a>
+  <a class="menu__item" role="menuitem" href="settings.html"><svg class="i" data-i="settings"></svg>Instellingen</a>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="logout"></svg>Afmelden</button>
+</div>
+
+<div class="toast" role="status" hidden><span data-toast-text></span><button type="button">Ongedaan maken</button></div>
+
+<script src="../components/html/app.js"></script>
+</body>
+</html>

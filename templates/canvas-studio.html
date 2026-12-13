@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Canvas studio — CoachSteff app template</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!-- Template preview only. In production, self-host Inter and Fraunces (see ai-context/DESIGN_RULES.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+</head>
+<body>
+<!--
+  TEMPLATE: canvas studio (pattern source: Future Thinking Studio).
+  Sidebar with create action, sections, pinned and recent documents. Top bar with title, the question the
+  document answers, share menu, language, theme, account. A canvas with a floating toolbar (top left), zoom
+  (bottom left) and the ONE primary action (bottom centre). Side panels that fold into rails. A drawer for results.
+-->
+<div class="shell">
+
+  <nav class="sidebar" aria-label="Main">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html" title="Expand sidebar">
+        <span class="brand__mark"><svg class="i" data-i="target"></svg></span>
+        <span class="brand__text"><span class="brand__name">Product Name</span><span class="brand__sub">Studio <span class="stage">Beta</span></span></span>
+      </a>
+      <button class="icon-btn" type="button" data-toggle="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar (Cmd+\)"><svg class="i" data-i="panel-left"></svg></button>
+    </div>
+
+    <div class="sidebar__scroll">
+      <a class="nav-item nav-item--create" href="#" title="New model"><svg class="i" data-i="plus"></svg><span class="nav-item__label">New model</span></a>
+      <hr>
+      <a class="nav-item" href="library.html" title="Projects"><svg class="i" data-i="folder"></svg><span class="nav-item__label">Projects</span></a>
+      <hr>
+      <a class="nav-item" href="#" title="Driving forces"><svg class="i" data-i="target"></svg><span class="nav-item__label">Driving forces</span></a>
+      <a class="nav-item" href="#" aria-current="page" title="Models"><svg class="i" data-i="network"></svg><span class="nav-item__label">Models</span></a>
+      <a class="nav-item" href="#" title="Scenarios"><svg class="i" data-i="grid"></svg><span class="nav-item__label">Scenarios</span></a>
+      <a class="nav-item" href="#" title="Wind tunnel"><svg class="i" data-i="wind"></svg><span class="nav-item__label">Wind tunnel</span></a>
+      <a class="nav-item" href="#" title="Presentation"><svg class="i" data-i="presentation"></svg><span class="nav-item__label">Presentation</span></a>
+
+      <p class="section-label">Pinned</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Freelance</a><span class="unread" title="Open"></span>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Freelance"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Social media marketing core loop</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Social media marketing core loop"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Shifting the burden</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Shifting the burden"><svg class="i" data-i="more"></svg></button></div>
+
+      <p class="section-label">Recent</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Team dynamics with or without a facilitator</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Team dynamics"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Growth and burn-out in a small team</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Growth and burn-out"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Tragedy of the commons</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Tragedy of the commons"><svg class="i" data-i="more"></svg></button></div>
+    </div>
+
+    <div class="sidebar__foot">
+      <a class="nav-item" href="#" target="_blank" rel="noopener" title="Documentation"><svg class="i" data-i="book"></svg><span class="nav-item__label">Documentation</span><svg class="i ext" data-i="external"></svg></a>
+      <a class="nav-item" href="settings.html" title="Settings"><svg class="i" data-i="settings"></svg><span class="nav-item__label">Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" type="button" data-toggle="sidebar" aria-label="Open menu"><svg class="i" data-i="menu"></svg></button>
+      <div class="topbar__title"><h1>Freelance</h1><span class="topbar__sub">Which variables influence each other, and how does the system behave?</span></div>
+      <div class="topbar__actions">
+        <button class="btn btn--quiet btn--sm" type="button" data-menu="share-menu" aria-expanded="false"><svg class="i" data-i="share"></svg><span class="hide-mobile">Share</span><svg class="i" data-i="chevron-down"></svg></button>
+        <fieldset class="segmented hide-mobile" aria-label="Language">
+          <button type="button" data-lang-set="nl">NL</button><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="fr">FR</button>
+        </fieldset>
+        <fieldset class="segmented segmented--icons hide-mobile" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Follow the system" title="Follow the system"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Light" title="Light"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" title="Dark"><svg class="i" data-i="moon"></svg></button>
+        </fieldset>
+        <button class="icon-btn only-mobile" type="button" data-panel="assistant" aria-label="Open assistant"><svg class="i" data-i="sparkles"></svg></button>
+        <button class="avatar" type="button" data-menu="account-menu" aria-expanded="false" aria-label="Account">SP</button>
+      </div>
+    </header>
+
+    <div class="shell__body">
+      <main class="shell__view" aria-label="Canvas">
+        <div style="position: relative; flex: 1; min-height: 0;">
+          <div class="canvas" tabindex="0" aria-label="Model canvas. Click a variable to select it.">
+            <div class="canvas__stage">
+              <svg class="links" viewBox="0 0 1000 720" aria-hidden="true">
+                <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z"/></marker></defs>
+                <path d="M476 51 C 560 51, 608 80, 608 128" marker-end="url(#arrow)"/>
+                <path d="M696 161 C 800 161, 848 220, 848 298" marker-end="url(#arrow)"/>
+                <path d="M848 362 C 848 440, 780 501, 698 501" marker-end="url(#arrow)"/>
+                <path d="M518 501 C 340 501, 228 450, 228 364" marker-end="url(#arrow)"/>
+                <path d="M228 298 C 228 200, 380 161, 518 161" marker-end="url(#arrow)"/>
+                <path class="dash" d="M520 520 C 440 560, 440 640, 518 651" marker-end="url(#arrow)"/>
+                <path d="M696 651 C 770 640, 770 540, 698 520" marker-end="url(#arrow)"/>
+                <g><circle cx="584" cy="66" r="8"/><text x="584" y="66">+</text></g>
+                <g><circle cx="802" cy="196" r="8"/><text x="802" y="196">+</text></g>
+                <g><circle cx="818" cy="462" r="8"/><text x="818" y="462">+</text></g>
+                <g><circle cx="330" cy="486" r="8"/><text x="330" y="486">+</text></g>
+                <g><circle cx="298" cy="196" r="8"/><text x="298" y="196">+</text></g>
+                <g><circle cx="458" cy="600" r="8"/><text x="458" y="600">−</text></g>
+                <g><circle cx="752" cy="590" r="8"/><text x="752" y="590">+</text></g>
+              </svg>
+              <!-- App-defined colours (APP_FRAMEWORK.md section 8): R loops orange, B loops purple, as in the simulation's loop-dominance bar. -->
+              <span class="loop-mark" style="left: 452px; top: 302px; --loop: var(--color-orange);" title="Reinforcing loop R1">R1</span>
+              <span class="loop-mark" style="left: 594px; top: 562px; --loop: var(--color-purple);" title="Balancing loop B1">B1</span>
+              <div class="node" style="left: 300px; top: 20px;"><strong>Invest</strong><div class="node__bar"><i style="--v: 45%"></i>As today</div></div>
+              <div class="node" style="left: 520px; top: 130px;" aria-selected="true"><strong>Marketing</strong><div class="node__bar"><i style="--v: 15%"></i>Very low</div></div>
+              <div class="node" style="left: 140px; top: 300px;"><strong>Revenue</strong><div class="node__bar"><i style="--v: 15%"></i>Very low</div></div>
+              <div class="node" style="left: 760px; top: 300px;"><strong>Clients</strong><div class="node__bar"><i style="--v: 15%"></i>Very low</div></div>
+              <div class="node" style="left: 520px; top: 470px;"><strong>Assignments</strong><div class="node__bar"><i style="--v: 15%"></i>Very low</div></div>
+              <div class="node" style="left: 520px; top: 620px;"><strong>Beach time</strong><div class="node__bar"><i style="--v: 90%"></i>Very high</div></div>
+            </div>
+          </div>
+
+          <div class="float float--tl" role="toolbar" aria-label="Canvas tools">
+            <button class="btn btn--sm" type="button"><svg class="i" data-i="plus"></svg>Variable</button>
+            <button class="btn btn--sm" type="button"><svg class="i" data-i="message"></svg>Comment</button>
+            <span class="float__sep"></span>
+            <button class="icon-btn icon-btn--sm" type="button" aria-label="Undo" title="Undo (Cmd+Z)"><svg class="i" data-i="undo"></svg></button>
+            <button class="icon-btn icon-btn--sm" type="button" aria-label="Redo" title="Redo (Shift+Cmd+Z)" disabled><svg class="i" data-i="redo"></svg></button>
+          </div>
+          <div class="float float--bl" role="toolbar" aria-label="Zoom">
+            <button class="icon-btn icon-btn--sm" type="button" data-zoom="-0.1" aria-label="Zoom out"><svg class="i" data-i="minus"></svg></button>
+            <span class="zoom-level" aria-live="polite">100%</span>
+            <button class="icon-btn icon-btn--sm" type="button" data-zoom="0.1" aria-label="Zoom in"><svg class="i" data-i="plus"></svg></button>
+            <button class="icon-btn icon-btn--sm" type="button" data-zoom="fit" aria-label="Fit to screen"><svg class="i" data-i="maximize"></svg></button>
+          </div>
+          <div class="float float--bc">
+            <button class="btn btn--primary btn--fab" type="button"><svg class="i" data-i="play"></svg>Simulate</button>
+          </div>
+        </div>
+
+        <section class="drawer" data-open="false" aria-label="Behaviour over time">
+          <div class="drawer__head">
+            <button class="icon-btn icon-btn--sm" type="button" data-toggle="drawer" aria-expanded="false" aria-label="Show results"><svg class="i" data-i="chevron-down"></svg></button>
+            <h2>Behaviour over time</h2>
+            <fieldset class="segmented hide-mobile" data-single aria-label="Range">
+              <button type="button" aria-pressed="true">Automatic</button><button type="button">Zoomed</button><button type="button">Full</button>
+            </fieldset>
+            <span class="view-head__spacer"></span>
+            <span class="row__meta">Month 24 of 24</span>
+          </div>
+          <div class="drawer__body">
+            <svg viewBox="0 0 600 120" style="width: 100%; height: 120px; display: block;" role="img" aria-label="Marketing rises, Beach time falls over 24 months">
+              <path d="M0 110 H600" stroke="var(--color-border)" fill="none"/>
+              <path d="M0 100 C 200 98, 380 70, 600 18" stroke="var(--color-signature)" stroke-width="2" fill="none"/>
+              <path d="M0 30 C 200 34, 400 60, 600 92" stroke="var(--color-ink-faint)" stroke-width="1.5" fill="none"/>
+              <path d="M0 96 C 220 94, 420 82, 600 60" stroke="var(--color-ink-faint)" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+            </svg>
+          </div>
+        </section>
+      </main>
+
+      <aside class="panel" id="properties" hidden aria-label="Properties">
+        <div class="panel__head"><h2><svg class="i" data-i="sliders"></svg>Your model</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close="properties" aria-label="Close properties"><svg class="i" data-i="panel-right"></svg></button></div>
+        <div class="panel__body">
+          <p>Scope what you are exploring. A clear boundary keeps the causal loop diagram small and relevant.</p>
+          <div class="field"><label class="label" for="p-title">Title</label><input class="input" id="p-title" value="Freelance"></div>
+          <div class="field"><label class="label" for="p-q">Question</label><textarea class="textarea" id="p-q" placeholder="Which question should this model help answer?"></textarea></div>
+          <div class="field"><span class="label">Time horizon</span>
+            <div style="display: flex; gap: var(--space-2);"><input class="input" type="number" value="24" aria-label="Number" style="flex: 1;"><select class="select" aria-label="Unit" style="flex: 1;"><option>months</option><option>weeks</option><option>years</option></select></div></div>
+          <div class="help"><strong><svg class="i" data-i="help"></svg>Models</strong>Draw the system: variables that rise or fall, and the causal links between them. When links close a circle, a feedback loop appears. Then simulate to see the behaviour over time.</div>
+        </div>
+      </aside>
+
+      <aside class="panel" id="assistant" aria-label="Assistant">
+        <div class="panel__head"><h2><svg class="i" data-i="sparkles"></svg>Assistant</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close="assistant" aria-label="Close assistant"><svg class="i" data-i="panel-right"></svg></button></div>
+        <div class="panel__body">
+          <p>Ask a question about your model, or ask the assistant to do something: add a variable, draw a link, simulate. Anything it does, you can undo.</p>
+          <div class="thread" id="assistant-thread">
+            <div class="msg msg--user"><div class="msg__body"><div class="msg__who">You <time>2 min</time></div><p>Why does beach time keep falling?</p></div></div>
+            <div class="msg"><span class="msg__avatar"><svg class="i" data-i="sparkles"></svg></span><div class="msg__body"><div class="msg__who">Assistant <time>2 min</time></div>
+              <p>Loop B1 balances: more assignments mean less beach time. R1 keeps feeding assignments through revenue and marketing, so B1 never catches up within 24 months.</p></div></div>
+          </div>
+        </div>
+        <div class="panel__foot">
+          <form class="composer" data-thread="assistant-thread">
+            <textarea rows="1" placeholder="Ask a question or ask for a change" aria-label="Message the assistant"></textarea>
+            <div class="composer__bar"><span class="composer__hint">Enter to send</span>
+              <button class="icon-btn icon-btn--brand" type="submit" aria-label="Send"><svg class="i" data-i="send"></svg></button></div>
+          </form>
+        </div>
+      </aside>
+
+      <div class="rails">
+        <button class="rail" type="button" data-panel="properties"><svg class="i" data-i="sliders"></svg><span>Properties</span></button>
+        <button class="rail" type="button" data-panel="assistant" hidden><svg class="i" data-i="sparkles"></svg><span>Assistant</span></button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="statusbar" aria-label="Status">
+    <span class="statusbar__item" data-state="live">Saved</span>
+    <span class="statusbar__item hide-mobile">6 variables · 7 links · 2 loops</span>
+    <span class="statusbar__spacer"></span>
+    <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener"><svg data-i="coachsteff"></svg><span>Designed by CoachSteff</span></a>
+  </footer>
+</div>
+
+<!-- Menus -->
+<div class="menu" id="share-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder"></svg>Open from my models</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="download"></svg>Save as file</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (SVG)</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (PNG)</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button" data-toast="Share link copied."><svg class="i" data-i="link"></svg>Copy share link</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="qr"></svg>Show QR code</button>
+</div>
+
+<div class="menu" id="doc-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pin"></svg>Pin</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pencil"></svg>Rename</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder-input"></svg>Move to project<span class="menu__trail"><svg class="i" data-i="chevron-right"></svg></span></button>
+  <hr class="menu__sep">
+  <button class="menu__item menu__item--danger" role="menuitem" type="button" data-toast="Freelance deleted." data-toast-undo><svg class="i" data-i="trash"></svg>Delete</button>
+</div>
+
+<div class="menu" id="account-menu" role="menu" hidden>
+  <div class="menu__head"><span class="avatar avatar--lg">SP</span><div><strong>Sam Peeters</strong><small>Leverage plan</small></div></div>
+  <a class="menu__item" role="menuitem" href="#" target="_blank" rel="noopener"><svg class="i" data-i="user"></svg>My account<span class="menu__trail"><svg class="i" data-i="external"></svg></span></a>
+  <a class="menu__item" role="menuitem" href="#"><svg class="i" data-i="book"></svg>Documentation</a>
+  <a class="menu__item" role="menuitem" href="settings.html"><svg class="i" data-i="settings"></svg>Settings</a>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="logout"></svg>Sign out</button>
+</div>
+
+<div class="toast" role="status" hidden><span data-toast-text></span><button type="button">Undo</button></div>
+
+<script src="../components/html/app.js"></script>
+</body>
+</html>

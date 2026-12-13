@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Library — CoachSteff app template</title>
+<link rel="icon" href="../assets/brand/icon.svg" type="image/svg+xml">
+<script src="../tokens/theme-init.js"></script>
+<!-- Template preview only. In production, self-host Inter and Fraunces (see ai-context/DESIGN_RULES.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens/variables.css">
+<link rel="stylesheet" href="../components/html/base.css">
+<link rel="stylesheet" href="../components/html/app.css">
+</head>
+<body>
+<!--
+  TEMPLATE: library (pattern source: Future Thinking Studio, Projects).
+  Folder tiles for starters, then "My models": a list with a checkbox per row, row actions, a bulk bar that
+  appears when something is selected, and a confirmation dialog for permanent deletion of several items.
+  A single delete uses an undo toast instead of a dialog. The assistant is folded into its rail.
+-->
+<div class="shell">
+
+  <nav class="sidebar" aria-label="Main">
+    <div class="sidebar__head">
+      <a class="brand" href="index.html" title="Expand sidebar">
+        <span class="brand__mark"><svg class="i" data-i="target"></svg></span>
+        <span class="brand__text"><span class="brand__name">Product Name</span><span class="brand__sub">Studio <span class="stage">Beta</span></span></span>
+      </a>
+      <button class="icon-btn" type="button" data-toggle="sidebar" aria-label="Collapse sidebar" title="Collapse sidebar (Cmd+\)"><svg class="i" data-i="panel-left"></svg></button>
+    </div>
+
+    <div class="sidebar__scroll">
+      <a class="nav-item nav-item--create" href="#" title="New model"><svg class="i" data-i="plus"></svg><span class="nav-item__label">New model</span></a>
+      <hr>
+      <a class="nav-item" href="library.html" aria-current="page" title="Projects"><svg class="i" data-i="folder"></svg><span class="nav-item__label">Projects</span></a>
+      <hr>
+      <a class="nav-item" href="#" title="Driving forces"><svg class="i" data-i="target"></svg><span class="nav-item__label">Driving forces</span></a>
+      <a class="nav-item" href="#" title="Models"><svg class="i" data-i="network"></svg><span class="nav-item__label">Models</span></a>
+      <a class="nav-item" href="#" title="Scenarios"><svg class="i" data-i="grid"></svg><span class="nav-item__label">Scenarios</span></a>
+      <a class="nav-item" href="#" title="Wind tunnel"><svg class="i" data-i="wind"></svg><span class="nav-item__label">Wind tunnel</span></a>
+      <a class="nav-item" href="#" title="Presentation"><svg class="i" data-i="presentation"></svg><span class="nav-item__label">Presentation</span></a>
+
+      <p class="section-label">Pinned</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Freelance</a><span class="unread" title="Open"></span>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Freelance"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Social media marketing core loop</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Social media marketing core loop"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Shifting the burden</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Shifting the burden"><svg class="i" data-i="more"></svg></button></div>
+
+      <p class="section-label">Recent</p>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Team dynamics with or without a facilitator</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Team dynamics"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Growth and burn-out in a small team</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Growth and burn-out"><svg class="i" data-i="more"></svg></button></div>
+      <div class="nav-item nav-item--doc"><a class="nav-item__label" href="#">Tragedy of the commons</a>
+        <button class="icon-btn icon-btn--sm nav-item__more" type="button" data-menu="doc-menu" aria-expanded="false" aria-label="More for Tragedy of the commons"><svg class="i" data-i="more"></svg></button></div>
+    </div>
+
+    <div class="sidebar__foot">
+      <a class="nav-item" href="#" target="_blank" rel="noopener" title="Documentation"><svg class="i" data-i="book"></svg><span class="nav-item__label">Documentation</span><svg class="i ext" data-i="external"></svg></a>
+      <a class="nav-item" href="settings.html" title="Settings"><svg class="i" data-i="settings"></svg><span class="nav-item__label">Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" type="button" data-toggle="sidebar" aria-label="Open menu"><svg class="i" data-i="menu"></svg></button>
+      <div class="topbar__title"><h1>Projects</h1><span class="topbar__sub">Your models in folders, and starter models to begin from.</span></div>
+      <div class="topbar__actions">
+        <button class="btn btn--quiet btn--sm" type="button" data-menu="share-menu" aria-expanded="false"><svg class="i" data-i="share"></svg><span class="hide-mobile">Share</span><svg class="i" data-i="chevron-down"></svg></button>
+        <fieldset class="segmented hide-mobile" aria-label="Language">
+          <button type="button" data-lang-set="nl">NL</button><button type="button" data-lang-set="en">EN</button><button type="button" data-lang-set="fr">FR</button>
+        </fieldset>
+        <fieldset class="segmented segmented--icons hide-mobile" aria-label="Theme">
+          <button type="button" data-theme-set="system" aria-label="Follow the system" title="Follow the system"><svg class="i" data-i="monitor"></svg></button><button type="button" data-theme-set="light" aria-label="Light" title="Light"><svg class="i" data-i="sun"></svg></button><button type="button" data-theme-set="dark" aria-label="Dark" title="Dark"><svg class="i" data-i="moon"></svg></button>
+        </fieldset>
+        <button class="avatar" type="button" data-menu="account-menu" aria-expanded="false" aria-label="Account">SP</button>
+      </div>
+    </header>
+
+    <div class="shell__body">
+      <main class="shell__view">
+        <div class="shell__scroll shell__scroll--page">
+          <div class="page">
+            <div class="card-grid">
+              <a class="tile" href="#"><span class="tile__preview"><svg class="i i--lg" data-i="network"></svg></span>
+                <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="folder"></svg>Folder</span><h3>Starter models</h3>
+                <p>Each starter tells a familiar story. Click one and it opens on the canvas right away.</p><small>7 models</small></span></a>
+              <a class="tile" href="#"><span class="tile__preview"><svg class="i i--lg" data-i="layers"></svg></span>
+                <span class="tile__body"><span class="tile__kind"><svg class="i" data-i="folder"></svg>Folder</span><h3>System archetypes</h3>
+                <p>Ten classic patterns of feedback loops, each as a small model with its story.</p><small>10 models</small></span></a>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--color-border); margin: var(--space-12) 0 var(--space-8);">
+
+            <div class="view-head" style="align-items: flex-end;">
+              <div><h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-2);">My models</h2>
+                <p style="color: var(--color-ink-soft); margin: 0;">Everything you make is kept with your account and also shows under Recent in the sidebar. Only you can see your models; share one with a link from the model menu.</p></div>
+              <span class="view-head__spacer"></span>
+              <button class="btn btn--quiet btn--md" type="button"><svg class="i" data-i="folder-plus"></svg>New folder</button>
+            </div>
+
+            <div data-selectable>
+              <div class="view-head" style="margin-bottom: var(--space-2);">
+                <button class="btn btn--quiet btn--sm" type="button" data-select-all><svg class="i" data-i="check-square"></svg>Select all</button>
+              </div>
+              <div class="bulkbar" hidden><strong data-count>0 selected</strong>
+                <button class="btn btn--danger btn--sm" type="button" data-dialog="confirm-delete"><svg class="i" data-i="trash"></svg>Delete</button>
+                <button class="btn btn--quiet btn--sm" type="button" data-select-none><svg class="i" data-i="x"></svg>Cancel</button></div>
+              <div class="list">
+            <div class="row"><input type="checkbox" aria-label="Select Team dynamics with or without a facilitator" checked><svg class="i" data-i="file"></svg>
+              <div class="row__main"><a class="row__title" href="canvas-studio.html">Team dynamics with or without a facilitator</a><span class="row__sub">Saved on 10 Dec 2026 at 22:24</span></div>
+              <div class="row__actions"><a class="btn btn--quiet btn--sm" href="canvas-studio.html"><svg class="i" data-i="folder"></svg><span>Open</span></a>
+                <button class="icon-btn" type="button" aria-label="Rename Team dynamics with or without a facilitator"><svg class="i" data-i="pencil"></svg></button>
+                <button class="icon-btn" type="button" aria-label="Delete Team dynamics with or without a facilitator" data-toast="Team dynamics with or without a facilitator deleted." data-toast-undo><svg class="i" data-i="trash"></svg></button></div></div>
+            <div class="row"><input type="checkbox" aria-label="Select Team dynamics with or without a facilitator (copy)"><svg class="i" data-i="file"></svg>
+              <div class="row__main"><a class="row__title" href="canvas-studio.html">Team dynamics with or without a facilitator (copy)</a><span class="row__sub">Saved on 10 Dec 2026 at 22:21</span></div>
+              <div class="row__actions"><a class="btn btn--quiet btn--sm" href="canvas-studio.html"><svg class="i" data-i="folder"></svg><span>Open</span></a>
+                <button class="icon-btn" type="button" aria-label="Rename Team dynamics with or without a facilitator (copy)"><svg class="i" data-i="pencil"></svg></button>
+                <button class="icon-btn" type="button" aria-label="Delete Team dynamics with or without a facilitator (copy)" data-toast="Team dynamics with or without a facilitator (copy) deleted." data-toast-undo><svg class="i" data-i="trash"></svg></button></div></div>
+            <div class="row"><input type="checkbox" aria-label="Select Dangers and defences of AI" checked><svg class="i" data-i="file"></svg>
+              <div class="row__main"><a class="row__title" href="canvas-studio.html">Dangers and defences of AI</a><span class="row__sub">Saved on 10 Dec 2026 at 22:21</span></div>
+              <div class="row__actions"><a class="btn btn--quiet btn--sm" href="canvas-studio.html"><svg class="i" data-i="folder"></svg><span>Open</span></a>
+                <button class="icon-btn" type="button" aria-label="Rename Dangers and defences of AI"><svg class="i" data-i="pencil"></svg></button>
+                <button class="icon-btn" type="button" aria-label="Delete Dangers and defences of AI" data-toast="Dangers and defences of AI deleted." data-toast-undo><svg class="i" data-i="trash"></svg></button></div></div>
+            <div class="row"><input type="checkbox" aria-label="Select Freelance"><svg class="i" data-i="file"></svg>
+              <div class="row__main"><a class="row__title" href="canvas-studio.html">Freelance</a><span class="row__sub">Saved on 10 Dec 2026 at 22:20</span></div>
+              <div class="row__actions"><a class="btn btn--quiet btn--sm" href="canvas-studio.html"><svg class="i" data-i="folder"></svg><span>Open</span></a>
+                <button class="icon-btn" type="button" aria-label="Rename Freelance"><svg class="i" data-i="pencil"></svg></button>
+                <button class="icon-btn" type="button" aria-label="Delete Freelance" data-toast="Freelance deleted." data-toast-undo><svg class="i" data-i="trash"></svg></button></div></div>
+            <div class="row"><input type="checkbox" aria-label="Select Social media marketing core loop"><svg class="i" data-i="file"></svg>
+              <div class="row__main"><a class="row__title" href="canvas-studio.html">Social media marketing core loop</a><span class="row__sub">Saved on 10 Dec 2026 at 22:20</span></div>
+              <div class="row__actions"><a class="btn btn--quiet btn--sm" href="canvas-studio.html"><svg class="i" data-i="folder"></svg><span>Open</span></a>
+                <button class="icon-btn" type="button" aria-label="Rename Social media marketing core loop"><svg class="i" data-i="pencil"></svg></button>
+                <button class="icon-btn" type="button" aria-label="Delete Social media marketing core loop" data-toast="Social media marketing core loop deleted." data-toast-undo><svg class="i" data-i="trash"></svg></button></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel" id="assistant" hidden aria-label="Assistant">
+        <div class="panel__head"><h2><svg class="i" data-i="sparkles"></svg>Assistant</h2>
+          <button class="icon-btn icon-btn--sm" type="button" data-panel-close="assistant" aria-label="Close assistant"><svg class="i" data-i="panel-right"></svg></button></div>
+        <div class="panel__body"><p>Ask a question about your models, or ask the assistant to sort them into folders. Anything it does, you can undo.</p><div class="thread" id="lib-thread"></div></div>
+        <div class="panel__foot"><form class="composer" data-thread="lib-thread"><textarea rows="1" placeholder="Ask a question or ask for a change" aria-label="Message the assistant"></textarea>
+          <div class="composer__bar"><span class="composer__hint">Enter to send</span><button class="icon-btn icon-btn--brand" type="submit" aria-label="Send"><svg class="i" data-i="send"></svg></button></div></form></div>
+      </aside>
+      <div class="rails"><button class="rail" type="button" data-panel="assistant"><svg class="i" data-i="sparkles"></svg><span>Assistant</span></button></div>
+    </div>
+  </div>
+
+  <footer class="statusbar" aria-label="Status">
+    <span class="statusbar__item" data-state="live">Synced</span>
+    <span class="statusbar__item hide-mobile">5 models · 2 folders</span>
+    <span class="statusbar__spacer"></span>
+    <a class="designed-by" href="https://coachsteff.live" target="_blank" rel="noopener"><svg data-i="coachsteff"></svg><span>Designed by CoachSteff</span></a>
+  </footer>
+</div>
+
+<!-- Menus -->
+<div class="menu" id="share-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder"></svg>Open from my models</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="download"></svg>Save as file</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (SVG)</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="image"></svg>Export as image (PNG)</button>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button" data-toast="Share link copied."><svg class="i" data-i="link"></svg>Copy share link</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="qr"></svg>Show QR code</button>
+</div>
+
+<div class="menu" id="doc-menu" role="menu" hidden>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pin"></svg>Pin</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="pencil"></svg>Rename</button>
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="folder-input"></svg>Move to project<span class="menu__trail"><svg class="i" data-i="chevron-right"></svg></span></button>
+  <hr class="menu__sep">
+  <button class="menu__item menu__item--danger" role="menuitem" type="button" data-toast="Freelance deleted." data-toast-undo><svg class="i" data-i="trash"></svg>Delete</button>
+</div>
+
+<div class="menu" id="account-menu" role="menu" hidden>
+  <div class="menu__head"><span class="avatar avatar--lg">SP</span><div><strong>Sam Peeters</strong><small>Leverage plan</small></div></div>
+  <a class="menu__item" role="menuitem" href="#" target="_blank" rel="noopener"><svg class="i" data-i="user"></svg>My account<span class="menu__trail"><svg class="i" data-i="external"></svg></span></a>
+  <a class="menu__item" role="menuitem" href="#"><svg class="i" data-i="book"></svg>Documentation</a>
+  <a class="menu__item" role="menuitem" href="settings.html"><svg class="i" data-i="settings"></svg>Settings</a>
+  <hr class="menu__sep">
+  <button class="menu__item" role="menuitem" type="button"><svg class="i" data-i="logout"></svg>Sign out</button>
+</div>
+
+<div class="toast" role="status" hidden><span data-toast-text></span><button type="button">Undo</button></div>
+
+<dialog class="dialog" id="confirm-delete" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">Delete these models?</h2>
+    <p>The selected models and their scenarios are removed for good. This cannot be undone.</p>
+    <div class="dialog__actions"><button class="btn btn--quiet btn--md" value="cancel" autofocus>Keep them</button><button class="btn btn--danger btn--md" value="delete">Delete models</button></div>
+  </form>
+</dialog>
+
+<script src="../components/html/app.js"></script>
+</body>
+</html>
