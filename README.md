@@ -258,7 +258,7 @@ instead, with no visible change. Prove "no visible change" by measuring it, befo
 2. **Install a pinned tag**, never the moving default branch:
 
    ```bash
-   npm i github:CoachSteff/designed-by-coachsteff#v2.0.0
+   npm i github:CoachSteff/designed-by-coachsteff#v3.0.0
    ```
 
 3. **Compare the copy with the package.** Diff the app's copy against
@@ -287,7 +287,7 @@ instead, with no visible change. Prove "no visible change" by measuring it, befo
 ## Releases
 
 Versions follow [Semantic Versioning](https://semver.org) and every release is a tag with notes on the
-[releases page](https://github.com/CoachSteff/designed-by-coachsteff/releases). Pin one in a project with `npm i github:CoachSteff/designed-by-coachsteff#v2.0.0`.
+[releases page](https://github.com/CoachSteff/designed-by-coachsteff/releases). Pin one in a project with `npm i github:CoachSteff/designed-by-coachsteff#v3.0.0`.
 What changed is in [CHANGELOG.md](CHANGELOG.md); how a release is made, and what counts as major, minor or patch, is
 in [RELEASING.md](RELEASING.md).
 

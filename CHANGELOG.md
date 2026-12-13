@@ -6,6 +6,8 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-13
+
 ### Added
 
 - A shell audit: `components/html/shell-audit.js` checks in a rendered page that an app's shell is the template's
@@ -82,7 +84,8 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
   Tailwind v4 theme and v3 preset; React components and the same pieces in plain CSS; the AI design rules and the app
   framework; four app templates; the live style guide; the token and contrast check; the status bar signature.
 
-[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.2...v2.0.0
 [1.1.2]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.0...v1.1.1
