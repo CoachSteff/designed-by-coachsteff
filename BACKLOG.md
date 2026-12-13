@@ -1,13 +1,16 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 16
+next_id: 18
 last_groomed: 2026-12-13
 ---
 
 ## Doing
 
 ## Ready
+### B-017 Give React the full app shell: document lists, panels, rails, assistant, tabs  `P2`
+- Added: 2026-12-13 · source: B-016 (the React components stop at sidebar, top bar, view and status bar, so a React app rebuilt the rest under its own names)
+- Done when: (1) React components render the template markup and classes of `app.css` for the sidebar (create, doc item with `…` menu, section label, foot), panels with rails, the assistant thread and composer, tabs and the drawer; (2) a React page built only from them passes `scripts/audit-shell.mjs` in light and dark; (3) DESIGN_RULES section 8 drops the "write the markup as JSX" workaround.
 ### B-013 Export the tokens in a machine-readable form  `P3`
 - Added: 2026-12-13 · source: B-012 gap, worker 261213-silver-pass
 - Promoted: 2026-12-13 · by: sprint
@@ -24,6 +27,10 @@ last_groomed: 2026-12-13
 ## Blocked
 
 ## Done
+### B-016 Brief the app shell so "follow it exactly" cannot end in a restyled shell  `P1`
+- Added: 2026-12-13 · source: Steff (17:41, screenshots: an app told to follow the system exactly kept its own sidebar with buttons, no Projects or sessions, a typed signature, double borders in the view and no assistant rail)
+- Done when: (1) APP_FRAMEWORK opens with a section 0 that defines "exactly" as the template's structure, gives the procedure, a shell map to fill in with a worked example in other nouns, and a Never list naming each failure; (2) a dependency-free audit (`components/html/shell-audit.js`, `scripts/audit-shell.mjs`) passes all four templates in light and dark and fails a copy of a template carrying each of the five failures; (3) reference screenshots of the templates at 1440 x 900, light and dark, in `docs/reference/`; (4) DESIGN_RULES, the AGENTS snippet and the README say the same; (5) `npm run check` passes; no file names the app.
+- Done: 2026-12-13 · evidence: (1) section 0 plus sidebar, view-frame and assistant-rail rules in sections 2, 4, 6 and the checklist; (2) templates canvas-studio, workspace, library, settings PASS light and dark; a faulty copy fails 15 times in each mode on S3 to S7, T1, V1, P2, B1, B2, V2; both running builds of the app fail on S1; (3) 8 PNGs; (4) done; (5) see release
 ### B-015 Drop the blue bar on the active nav item  `P1`
 - Added: 2026-12-13 · source: Steff (screenshots 15:14 and 15:16: the active vertical tab is a raised card without a coloured bar, as in her own studio app)
 - Done when: (1) no `inset 3px` signature bar remains in `components/html/base.css`, `components/react/Layout.tsx` or `ai-context/DESIGN_RULES.md`; the active item stays a raised card; (2) `npm run check` passes; (3) headless screenshots of the style guide's sidebar demo and the canvas-studio template, light and dark, show no bar; (4) live on design.coachsteff.live after release.

@@ -6,6 +6,24 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+### Added
+
+- A shell audit: `components/html/shell-audit.js` checks in a rendered page that an app's shell is the template's
+  shell (regions, sidebar order, Projects, Pinned and Recent, top bar, panels with rails, the assistant, the signature,
+  one frame per region); `scripts/audit-shell.mjs <url>` runs it in light and dark with screenshots (B-016).
+- Reference screenshots of the four templates at 1440 x 900, light and dark, in `docs/reference/` (B-016).
+- APP_FRAMEWORK section 0: what "follow it exactly" means, the procedure, a shell map with a worked example, and a
+  Never list (B-016).
+
+### Changed
+
+- An app with documents always has the create action, Projects, Pinned and Recent; the sidebar holds nav items only.
+  The view has no frame around its content and a tool view no title bar of its own. An app with AI shows the
+  Assistant rail from its first version. The signature is the snippet or component, never typed text. A React app
+  builds its shell from the `app.css` classes. To follow this release: run `npm run add` again to refresh the copied
+  rules, replace the Design section in AGENTS.md with the new `ai-context/AGENTS.snippet.md`, fill in the shell map
+  and make `scripts/audit-shell.mjs` pass (B-016).
+
 ## [2.0.0] - 2026-12-13
 
 ### Changed

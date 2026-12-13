@@ -168,7 +168,9 @@ Numbers in tables and metrics use `.tabular`. Sentence case everywhere except ey
 
 **App structure** (sidebar order, top bar order, panels and rails, menus, lists and bulk actions, settings, the
 assistant, undo and confirm, standard words in EN/NL/FR) is in [APP_FRAMEWORK.md](APP_FRAMEWORK.md). Follow it for any
-app screen; `templates/` in the design system has a working example of each pattern.
+app screen; `templates/` in the design system has a working example of each pattern. Start with its section 0: an app
+follows this system when its shell is the template's markup, proven by the shell audit and screenshots, not when its
+own layout has taken over the tokens.
 
 ## 7. The "Designed by CoachSteff" signature
 
@@ -184,6 +186,9 @@ logos (`TRADEMARKS.md`).
 - **Always English.** "Designed by CoachSteff" is never translated, whatever the interface language. In the About
   card only the sentence under it and the link follow the language.
 - Ink, never blue. The mark follows the text colour (black in light, paper in dark). Link to https://coachsteff.live.
+- **Copy it, never retype it.** The signature is the snippet (`components/html/designed-by.html`) or the component
+  (`DesignedByCoachSteff`, which `StatusBar` adds): the mark, the words and the link together. The words typed into a
+  span, without the mark or the link, is not the signature. The shell audit checks this (APP_FRAMEWORK section 0).
 - The status bar is always visible on the web. A desktop app may hide it through View > Status Bar (section 6 of
   APP_FRAMEWORK.md); the About card is then where the signature stays visible.
 
@@ -204,6 +209,12 @@ App patterns in plain HTML (`components/html/app.css` + `app.js`): `.shell`, `.s
 `.search`, `.icon-btn`, `.avatar`, `.menu`, `.panel` + `.rail`, `.tabs`, `.chip`, `.tag`, `.row`, `.bulkbar`, `.tile`,
 `.empty`, `.canvas` + `.float`, `.drawer`, `.thread` + `.msg`, `.composer`, `.settings`, `.statusbar`, `.dialog`,
 `.toast`. Icons: `<svg class="i" data-i="plus"></svg>`.
+
+**An app shell is always built from the app patterns, in React too.** The React `AppShell`, `NavItem`, `Topbar` and
+`StatusBar` cover a sidebar, a top bar, a view and a status bar only: no document lists with their `…` menu, no
+panels, rails, assistant, tabs or drawer. So a React app writes the template's markup as JSX with the class names of
+`app.css` (APP_FRAMEWORK section 0) and uses the React components inside the view and the panels. Never rebuild a
+shell pattern under a name of your own.
 
 A picture of a video, an episode or a post always sits in a media thumbnail: a fixed 16:9 (or square) box on
 `bg-canvas-alt` with a faint placeholder icon, the image `object-cover` on top and hidden when it fails to load, so a
@@ -234,3 +245,4 @@ Check every new screen against this list:
 - [ ] Works at 375 px wide and on touch (44 px targets)
 - [ ] Steff's product: "Designed by CoachSteff" present, in English (apps: bottom right of the status bar); anyone else's: absent
 - [ ] Colours the app had already determined are unchanged
+- [ ] App screens: the shell audit passes in light and dark (APP_FRAMEWORK section 0)
