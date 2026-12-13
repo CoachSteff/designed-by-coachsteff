@@ -51,7 +51,7 @@ export function DesignedByCoachSteff({
   variant?: 'line' | 'card'
   /** Language of the card's sentence and link. The signature itself stays English. */
   lang?: SignatureLang
-  /** Product name used in the card copy, e.g. "Future Thinking Studio". */
+  /** Product name used in the card copy, e.g. "My Studio". */
   product?: string
   /** Replace the card copy entirely. */
   body?: ReactNode

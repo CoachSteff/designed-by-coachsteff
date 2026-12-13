@@ -4,7 +4,7 @@ How a CoachSteff **app** is put together: the regions of the screen, the pattern
 [DESIGN_RULES.md](DESIGN_RULES.md) says what things look like (tokens, type, colour); this file says where things go
 and what they do. Read both. When they conflict, DESIGN_RULES.md wins.
 
-Distilled from Future Thinking Studio and Marisou (December 2026). Working examples: `templates/` (open
+Distilled from two CoachSteff apps, a canvas studio and an AI workspace (December 2026). Working examples: `templates/` (open
 `templates/index.html`). Plain CSS in `components/html/app.css`, behaviour in `components/html/app.js`.
 
 ## 1. The shell
@@ -91,7 +91,7 @@ on top (`.statusbar`, React `StatusBar`).
 **Page.** Scrolls inside `.shell__scroll--page`, content max 68rem, centred. A section starts with a Fraunces heading,
 one sentence of soft ink, and its controls on the right (`.view-head`).
 
-**Tabs.** When people keep several things open (Marisou), the view gets document tabs (`.tabs` > `.tab-item`): icon,
+**Tabs.** When people keep several things open, the view gets document tabs (`.tabs` > `.tab-item`): icon,
 label, close button. The active tab joins the page below it. Arrow keys move between tabs.
 
 **List.** Rows (`.row`) are cards with a title, one line of preview, labels, a relative time and a status pill on the
@@ -135,12 +135,12 @@ The standard menus, with their items in this order:
 
 **Panels** (`.panel`) sit to the right of the view: a header with an icon, a title and a close button, a scrolling
 body, an optional foot (the composer). A closed panel folds into a **rail**: a 44 px strip with the icon and a vertical
-label. Open or closed is remembered per panel. A conversation that the user works *beside* (Marisou) is a
+label. Open or closed is remembered per panel. A conversation that the user works *beside* is a
 `.panel--start` on the left of the view. Below 1024 px a panel opens as a sheet over the view, from a top-bar icon.
 
 ## 6. The assistant
 
-Every app with AI has the same assistant, whether in a right panel (Future Thinking Studio) or a left column (Marisou):
+Every app with AI has the same assistant, whether in a right panel or a left column:
 
 - An opening sentence that says what it can do and that everything it does can be undone.
 - The user's messages in a sky-tint bubble, indented from the left. The assistant's messages are plain text beside a
@@ -171,8 +171,9 @@ For everything the app has not decided yet, the defaults below apply.
   tint with a word (`.status`, `.badge--*`, `.statusbar__item`).
 - **App-defined meaning.** Labels, categories, loop types, series and the like may carry colours the app chose,
   for example to mirror the system the app works with. Keep them exactly as the app defines them. Two examples:
-  - **Marisou**: label and status colours match Craft Agents, so a session looks the same in both.
-  - **Future Thinking Studio**: reinforcing (R) loops are orange and balancing (B) loops purple, the same colours as
+  - **A tool that works with another system**: label and status colours match that system, so an item looks the same
+    in both.
+  - **A simulation canvas**: reinforcing (R) loops are orange and balancing (B) loops purple, the same colours as
     the loop-dominance bar of the simulation, so a loop on the canvas can be found back in the chart.
 - **Write the meaning down** in the app's own README or design notes (which colour, which meaning, and where it comes
   from), use it consistently on every screen of that app, and pair the colour with a word or letter (`R1`, `prioriteit`)

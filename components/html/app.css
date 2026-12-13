@@ -1,7 +1,7 @@
 /* ==========================================================================
    Designed by CoachSteff — App framework (plain CSS)
-   The patterns every CoachSteff app shares, distilled from Future Thinking
-   Studio and Marisou: the shell, sidebar, top bar, side panels, menus, tabs,
+   The patterns every CoachSteff app shares, distilled from two
+   CoachSteff apps: the shell, sidebar, top bar, side panels, menus, tabs,
    lists with bulk actions, filters, settings, the assistant and the canvas.
    Load order: variables.css → base.css → app.css. Tokens only, no literal
    colours. The rules behind each pattern: ai-context/APP_FRAMEWORK.md.
@@ -173,7 +173,7 @@ button.avatar:hover { border-color: var(--color-border-strong); }
 .rail span { writing-mode: vertical-rl; letter-spacing: 0.02em; }
 .rail[hidden] { display: none; }
 
-/* --- Document tabs inside the main view (Marisou) ----------------------- */
+/* --- Document tabs inside the main view ---------------------------------- */
 .tabs { display: flex; align-items: center; gap: 2px; padding: var(--space-2) var(--space-3) 0; border-bottom: 1px solid var(--color-border);
         overflow-x: auto; flex-shrink: 0; }
 .tab-item { display: inline-flex; align-items: center; margin-bottom: -1px; padding-right: 4px; flex-shrink: 0;
@@ -427,7 +427,7 @@ button.avatar:hover { border-color: var(--color-border-strong); }
 .icon-btn.only-mobile { display: none; }
 @media (max-width: 767px) { .icon-btn.only-mobile { display: inline-grid; } }
 
-/* A panel on the start side (a conversation beside the work, as in Marisou) */
+/* A panel on the start side (a conversation beside the work) */
 .panel--start { order: -1; border-left: 0; border-right: 1px solid var(--color-border); }
 .rails--start { order: -1; border-left: 0; border-right: 1px solid var(--color-border); }
 @media (max-width: 1023px) { .panel--start { left: 0; right: auto; } }

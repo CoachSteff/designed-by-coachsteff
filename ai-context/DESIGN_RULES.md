@@ -1,7 +1,7 @@
 # Design rules: Designed by CoachSteff
 
 You are building UI for a CoachSteff product. Every screen must look and behave as if it came from the same hand as
-coachsteff.live, CoachSteff.live Studio and Future Thinking Studio. These rules are not suggestions. When a rule and a
+CoachSteff.live. These rules are not suggestions. When a rule and a
 request conflict, follow the rule and say so.
 
 **Existing app colours come first.** When an app has already determined colours, they stay exactly as they are. This
