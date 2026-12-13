@@ -26,7 +26,14 @@
   <a href="components/react"><img alt="React 18+" src="https://img.shields.io/badge/React-18%2B-149ECA?logo=react&logoColor=white"></a>
   <a href="components/react"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-source-3178C6?logo=typescript&logoColor=white"></a>
   <a href="TRADEMARKS.md"><img alt="Fonts: OFL 1.1" src="https://img.shields.io/badge/fonts-OFL%201.1-393939"></a>
+  <br>
+  <a href="CONTRIBUTING.md"><img alt="Educational example" src="https://img.shields.io/badge/purpose-educational%20example-7E00FF"></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions: not accepted" src="https://img.shields.io/badge/contributions-not%20accepted-A61C38"></a>
 </p>
+
+> **An example for educational purposes.** This is the real design system behind CoachSteff's own work, published so
+> others can learn from it. Copy it freely and make it your own; please do not contribute to it. No issues or pull
+> requests, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The design language behind every CoachSteff site and app, and every new vibe-coded project. This repository is the
 **master**: tokens,
@@ -228,11 +235,13 @@ before handing a screen over.
 ## Releases
 
 Versions follow [Semantic Versioning](https://semver.org) and every release is a tag with notes on the
-[releases page](https://github.com/CoachSteff/designed-by-coachsteff/releases). Pin one in a project with `npm i github:CoachSteff/designed-by-coachsteff#v1.1.0`.
+[releases page](https://github.com/CoachSteff/designed-by-coachsteff/releases). Pin one in a project with `npm i github:CoachSteff/designed-by-coachsteff#v1.1.1`.
 What changed is in [CHANGELOG.md](CHANGELOG.md); how a release is made, and what counts as major, minor or patch, is
 in [RELEASING.md](RELEASING.md).
 
 ## Licence
+
+This is an educational example: copy and adapt it, but do not contribute to it ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 The code and documentation are [MIT](LICENSE): use, change and share them freely, keeping the copyright notice. The
 CoachSteff name, logos, mark and the "Designed by CoachSteff" signature are not part of that licence; see

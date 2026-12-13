@@ -6,6 +6,13 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
+### Changed
+
+- The README and a new `CONTRIBUTING.md` state that this is an example for educational purposes: copy it, do not
+  contribute to it. GitHub issues are switched off (B-009).
+
 ## [1.1.0] - 2026-12-13
 
 ### Added
@@ -38,6 +45,7 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
   Tailwind v4 theme and v3 preset; React components and the same pieces in plain CSS; the AI design rules and the app
   framework; four app templates; the live style guide; the token and contrast check; the status bar signature.
 
-[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CoachSteff/designed-by-coachsteff/releases/tag/v1.0.0

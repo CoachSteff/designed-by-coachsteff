@@ -1,7 +1,7 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 9
+next_id: 10
 last_groomed: 2026-12-13
 ---
 
@@ -14,6 +14,11 @@ last_groomed: 2026-12-13
 ## Blocked
 
 ## Done
+### B-009 State that the repo is an educational example that takes no contributions  `P2`
+- Added: 2026-12-13 · source: Steff
+- Done when: the README says, at the top and in Licence, that this is an example for educational purposes that others may copy but not contribute to; `CONTRIBUTING.md` says the same and that issues and pull requests are closed unreviewed; GitHub issues are switched off.
+- Done: 2026-12-13
+- Released: v1.1.1
 ### B-003 Breakpoint tokens above 1024 px  `P2`
 - Added: 2026-12-13 · source: CoachSteff.live Studio
 - Done when: `xl` 1280, `wide` 1920 and `ultra` 2400 exist in `tokens/variables.css` and `tokens/theme.css`, documented in DESIGN_RULES and APP_FRAMEWORK; `npm run check` passes.
