@@ -1,7 +1,7 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 18
+next_id: 19
 last_groomed: 2026-12-13
 ---
 
@@ -27,6 +27,11 @@ last_groomed: 2026-12-13
 ## Blocked
 
 ## Done
+### B-018 Show the app shell rules on the live style guide  `P1`
+- Added: 2026-12-13 · source: Steff (18:22, "the docs are still the same" after v3.0.0)
+- Done when: (1) docs/index.html has an app-shell section with the reference screenshots (light or dark following the theme, each linking its template), the required elements, the Never list, the audit command and a link to APP_FRAMEWORK section 0; (2) the old mini-app, itself a shell that is not the template's, is gone; (3) `npm run check` passes; (4) live on design.coachsteff.live.
+- Done: 2026-12-13 · evidence: (1), (2) done, headless shots light and dark in session data; (3) PASS; (4) checked after release
+- Released: v3.0.1
 ### B-016 Brief the app shell so "follow it exactly" cannot end in a restyled shell  `P1`
 - Added: 2026-12-13 · source: Steff (17:41, screenshots: an app told to follow the system exactly kept its own sidebar with buttons, no Projects or sessions, a typed signature, double borders in the view and no assistant rail)
 - Done when: (1) APP_FRAMEWORK opens with a section 0 that defines "exactly" as the template's structure, gives the procedure, a shell map to fill in with a worked example in other nouns, and a Never list naming each failure; (2) a dependency-free audit (`components/html/shell-audit.js`, `scripts/audit-shell.mjs`) passes all four templates in light and dark and fails a copy of a template carrying each of the five failures; (3) reference screenshots of the templates at 1440 x 900, light and dark, in `docs/reference/`; (4) DESIGN_RULES, the AGENTS snippet and the README say the same; (5) `npm run check` passes; no file names the app.
