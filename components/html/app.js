@@ -4,7 +4,7 @@
 // for plain HTML apps and for the templates in /templates.
 
 ;(() => {
-  // --- Icons: lucide paths (ISC licence), stroke 2. <svg class="i" data-i="plus"></svg> ------------
+  // --- Icons: lucide paths (ISC licence, see LICENSE-lucide.txt), stroke 2. <svg class="i" data-i="plus"></svg> ------------
   const ICONS = {
     plus: '<path d="M5 12h14M12 5v14"/>',
     minus: '<path d="M5 12h14"/>',

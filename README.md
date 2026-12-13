@@ -78,8 +78,9 @@ other colour rules.
 5. **Calm motion.** Colour and border transitions only, and none at all under reduced motion.
 6. **Touch is first-class.** 44 px targets and 16 px field text on touch screens.
 7. **Honest words.** Direct, warm, plain; no hype, no emoji; EN, NL and FR where the audience is Belgian.
-8. **Signed.** Every product carries "Designed by CoachSteff", always in English: last in a website's footer, bottom
-   right in an app's status bar.
+8. **Signed.** Every product Steff makes carries "Designed by CoachSteff", always in English: last in a website's
+   footer, bottom right in an app's status bar. Building on this system yourself? Leave the signature out (see
+   [TRADEMARKS.md](TRADEMARKS.md)).
 
 ## App framework
 
@@ -174,8 +175,8 @@ scripts/add-to-project.mjs  puts the AI rules into a project
    ```
 
 The components ship as TypeScript source. Vite compiles them as is; in Next.js add
-`transpilePackages: ['@coachsteff/designed-by-coachsteff']` to `next.config`. The repository is private, so `npm i` uses your
-GitHub login (`gh auth login` once per Mac).
+`transpilePackages: ['@coachsteff/designed-by-coachsteff']` to `next.config`. The repository is public, so `npm i` needs no
+GitHub login.
 
 ### Plain HTML (no build step)
 
@@ -196,6 +197,13 @@ CDN in production for EU privacy reasons. `docs/index.html` shows every class in
 After step 1 the project has `DESIGN_RULES.md`, a `.cursorrules` pointer, and a Design section in `AGENTS.md` or
 `CLAUDE.md`. Start your first prompt with: *"Follow DESIGN_RULES.md."* The rules end with a checklist the agent runs
 before handing a screen over.
+
+## Licence
+
+The code and documentation are [MIT](LICENSE): use, change and share them freely, keeping the copyright notice. The
+CoachSteff name, logos, mark and the "Designed by CoachSteff" signature are not part of that licence; see
+[TRADEMARKS.md](TRADEMARKS.md). The fonts (Inter and Fraunces) are installed separately under the SIL Open Font
+License 1.1.
 
 ## Changing the design system
 

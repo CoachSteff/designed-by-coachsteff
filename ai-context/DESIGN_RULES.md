@@ -37,8 +37,9 @@ borders, low warm shadows, and exactly one thing in blue that asks to be clicked
    `outline: none` without it.
 8. **Touch:** every control is at least 44 x 44 px on a coarse pointer; fields use 16 px text there (Safari zoom).
 9. **Reduced motion:** all animation and transition collapses under `prefers-reduced-motion: reduce`.
-10. **The signature is mandatory.** Every product shows "Designed by CoachSteff", always in English: websites last in
-    the footer, apps bottom right in the status bar (see section 7).
+10. **The signature is mandatory on Steff's own products, and only there.** Every product Steff makes shows "Designed
+    by CoachSteff", always in English: websites last in the footer, apps bottom right in the status bar (see section 7).
+    A product anyone else builds on this system leaves it out (see `TRADEMARKS.md`).
 11. **No emoji in the interface.** Icons come from `lucide-react` (stroke 2, 16 px in app UI, 20 px on websites).
 12. **Keep colours an app has already determined.** Any colour an existing app already uses with intent stays exactly
     as it is: its palette, label and category colours, status colours that mirror another system, chart, loop and
@@ -171,7 +172,9 @@ app screen; `templates/` in the design system has a working example of each patt
 
 ## 7. The "Designed by CoachSteff" signature
 
-Every product carries it, always last, always quiet:
+Every product Steff makes carries it, always last, always quiet. It is her signature, not part of the MIT licence:
+anyone else building on this system leaves it out, or puts their own in the same place, and does not use the CoachSteff
+logos (`TRADEMARKS.md`).
 
 - **Website:** the last item in the footer: `<DesignedByCoachSteff />` (React) or the snippet in
   `components/html/designed-by.html`.
@@ -229,5 +232,5 @@ Check every new screen against this list:
 - [ ] Every state has a label or icon, not only a colour
 - [ ] Keyboard: every control reachable, focus ring visible
 - [ ] Works at 375 px wide and on touch (44 px targets)
-- [ ] "Designed by CoachSteff" present, in English (apps: bottom right of the status bar)
+- [ ] Steff's product: "Designed by CoachSteff" present, in English (apps: bottom right of the status bar); anyone else's: absent
 - [ ] Colours the app had already determined are unchanged
