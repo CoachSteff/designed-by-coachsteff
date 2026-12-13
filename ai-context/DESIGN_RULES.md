@@ -158,7 +158,7 @@ Numbers in tables and metrics use `.tabular`. Sentence case everywhere except ey
   Fraunces title; content on `bg-canvas` with `p-4 lg:p-6`; status bar 2rem across the bottom with the signature
   bottom right.
 - Sidebar top: `SidebarBrand` (mark, Fraunces product name, small uppercase sub-label). Active nav item: raised card
-  with a 3 px blue inset bar on the left.
+  (surface background, small shadow), never a coloured bar on its edge.
 - Cards `rounded-lg p-4`, `gap-2` to `gap-4` between things. Buttons `size="sm"`, `rounded-md`, text 12 px.
 - Status in the top bar: `StatusPill` (dot + label). Command palette on Cmd+K for anything with more than five screens.
 - Below 768 px the sidebar collapses; nothing scrolls horizontally.

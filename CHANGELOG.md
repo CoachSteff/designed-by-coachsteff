@@ -6,6 +6,12 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+### Changed
+
+- The active nav item is a raised card without the blue bar on its left edge, in plain CSS (`.nav-item`), in React
+  (`NavItem`) and in the design rules. A project that wants the old look adds `inset 3px 0 0 var(--color-signature)`
+  to its own active item; nothing else changes (B-015).
+
 ## [1.1.2] - 2026-12-13
 
 ### Added
