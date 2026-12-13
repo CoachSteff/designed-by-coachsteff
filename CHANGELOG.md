@@ -6,6 +6,8 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-13
+
 ### Added
 
 - The style guide and the app templates are live at https://design.coachsteff.live, published by GitHub Pages on
@@ -54,7 +56,8 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
   Tailwind v4 theme and v3 preset; React components and the same pieces in plain CSS; the AI design rules and the app
   framework; four app templates; the live style guide; the token and contrast check; the status bar signature.
 
-[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CoachSteff/designed-by-coachsteff/releases/tag/v1.0.0
