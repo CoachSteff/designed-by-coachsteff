@@ -139,6 +139,9 @@ Numbers in tables and metrics use `.tabular`. Sentence case everywhere except ey
 - Cards `rounded-lg p-4`, `gap-2` to `gap-4` between things. Buttons `size="sm"`, `rounded-md`, text 12 px.
 - Status in the top bar: `StatusPill` (dot + label). Command palette on Cmd+K for anything with more than five screens.
 - Below 768 px the sidebar collapses; nothing scrolls horizontally.
+- Wide screens use their width: no `max-w-*` centred column on an app screen. From `xl:` (1280 px) a side column
+  sits next to the content, from `wide:` (1920 px) card grids gain a column, from `ultra:` (2400 px) the screen gains
+  one more column. Breakpoint tokens in `tokens/theme.css`.
 
 **App structure** (sidebar order, top bar order, panels and rails, menus, lists and bulk actions, settings, the
 assistant, undo and confirm, standard words in EN/NL/FR) is in [APP_FRAMEWORK.md](APP_FRAMEWORK.md). Follow it for any

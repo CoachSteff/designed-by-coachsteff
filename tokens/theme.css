@@ -20,6 +20,17 @@
      @source "../node_modules/@coachsteff/designed-by-coachsteff/components/react";
    ========================================================================== */
 
+/* Breakpoints above 1024 px (B-007): wide screens gain columns instead of
+   stretching one. xl is Tailwind's own 1280 px, restated so it is a brand
+   token. wide (1920) and ultra (2400) are new names on purpose: they leave
+   Tailwind's 2xl (1536) and any app's own 3xl as they are. Variants: xl:,
+   wide:, ultra:. Not inline: Tailwind reads breakpoint values as they are. */
+@theme {
+  --breakpoint-xl: 80rem;     /* 1280 px: side column next to the content   */
+  --breakpoint-wide: 120rem;  /* 1920 px: full HD, a fourth card column     */
+  --breakpoint-ultra: 150rem; /* 2400 px: ultrawide, one more column        */
+}
+
 @theme inline {
   /* Fonts: the variable builds from @fontsource, with the token stacks behind */
   --font-sans: "Inter Variable", var(--font-body);
