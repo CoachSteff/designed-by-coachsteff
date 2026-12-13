@@ -50,7 +50,7 @@
   --color-on-signature:   #FFFFFF; /* white on blue fills — brand exception, 2.12:1   */
 
   --color-accent:       var(--color-signature);        /* links, eyebrows, labels      */
-  --color-accent-hover: var(--color-signature-strong);
+  --color-accent-hover: var(--color-does-not-exist);
   --color-accent-soft:  var(--color-signature-soft);
   --color-on-accent:    var(--color-on-signature);
 
