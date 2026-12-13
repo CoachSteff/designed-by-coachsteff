@@ -98,12 +98,12 @@ point of a new app, or rebuild it with the React components.
 
 ```
 tokens/
-  variables.css        the master tokens: colour, type, space, radii, shadows, motion, app layer
+  variables.css        the master tokens: colour, type, space, radii, shadows, motion, app layer, chart palette
   theme.css            Tailwind v4 mapping (bg-card, text-fg-soft, border-line, bg-brand, live, failed …)
   tailwind.preset.js   the same for projects still on Tailwind v3
   theme-init.js        applies the saved light/dark choice before first paint
 components/
-  react/               Button, Card, Field/Input, Badge, StatusPill, Segmented, AppShell, StatusBar, StatusItem, NavItem, Topbar,
+  react/               Button, Card, MediaCard/MediaThumb, Field/Input, Badge, StatusPill, Segmented, AppShell, StatusBar, StatusItem, NavItem, Topbar,
                        ThemeSwitch, Eyebrow, SigRule, Section, SiteFooter, DesignedByCoachSteff
   html/base.css        the same pieces as plain CSS classes, for sites without a build step
   html/designed-by.html  copy-paste signature
@@ -205,6 +205,6 @@ before handing a screen over.
 3. Look at `docs/index.html` in light and dark.
 4. Commit, push, then update the projects (`npm update @coachsteff/designed-by-coachsteff`, or re-copy for plain HTML sites).
 
-Projects that still carry their own copy of the tokens: coachsteff-hq (`site/design/`), CoachSteff.live Studio
-(`apps/web/src/styles/tokens.css`) and Future Thinking Studio (`src/styles/tokens.css`). Marisou's web app still runs on
+Projects that still carry their own copy of the tokens: coachsteff-hq (`site/design/`) and Future Thinking Studio
+(`src/styles/tokens.css`). CoachSteff.live Studio imports `tokens/variables.css` from this package (Studio B-012). Marisou's web app still runs on
 Fluent 2 and its own palette, and is set to move onto this system, keeping the colours it has already determined.

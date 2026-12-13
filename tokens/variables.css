@@ -185,6 +185,29 @@
   --touch-min:             44px;   /* every control on a coarse pointer */
 }
 
+/* --- Chart palette ----------------------------------------------------------
+   Series colours in a fixed order, so the first series is always the blue and
+   a series keeps its colour across every chart of a screen. Aliases of the
+   brand tokens only: no colour of its own, same in both modes except the
+   chrome, which follows paper and ink. A chart also labels every series (a
+   legend, a direct label or a tooltip): colour is never the only signal.   */
+:root {
+  --chart-1: var(--color-signature);        /* the main series                 */
+  --chart-2: var(--color-purple);
+  --chart-3: var(--color-leaf);
+  --chart-4: var(--color-orange);
+  --chart-5: var(--color-crimson);
+  --chart-6: var(--color-sunflower);
+  --chart-7: var(--color-lime);
+  --chart-8: var(--color-signature-strong);
+  --chart-muted:  var(--color-ink-faint);   /* "other", no data, a comparison  */
+  --chart-grid:   var(--color-border);      /* gridlines, baselines            */
+  --chart-axis:   var(--color-border-strong); /* axis lines, hover rules       */
+  --chart-label:  var(--color-ink-faint);   /* tick and axis labels            */
+  --chart-title:  var(--color-ink);         /* chart title, values             */
+  --chart-gap:    var(--color-surface);     /* the edge between touching marks */
+}
+
 /* Breakpoints are documented here for reference (custom media isn't native):
    --bp-md: 768px;  --bp-lg: 1024px;
    --bp-xl: 1280px; --bp-wide: 1920px; --bp-ultra: 2400px;
