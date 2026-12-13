@@ -8,3 +8,4 @@ Pointers only. Rules live in LeftBrain `_RULES.md`; substance lives in this repo
 - Working app templates: [templates/index.html](templates/index.html)
 - The master tokens: [tokens/variables.css](tokens/variables.css)
 - Before committing a token or component change: `npm run check`
+- Every change is a backlog item first and ships in a release: [BACKLOG.md](BACKLOG.md), [CHANGELOG.md](CHANGELOG.md), [RELEASING.md](RELEASING.md)

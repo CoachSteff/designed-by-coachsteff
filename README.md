@@ -1,6 +1,35 @@
-# Designed by CoachSteff
+<p align="center">
+  <a href="https://coachsteff.live">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/coachsteff-logo-white.svg">
+      <img src="assets/brand/coachsteff-logo-black.svg" alt="CoachSteff" width="360">
+    </picture>
+  </a>
+</p>
 
-The design language behind every CoachSteff site and app, and every new vibe-coded project. This repository is the **master**: tokens,
+<h1 align="center">Designed by CoachSteff</h1>
+
+<p align="center">
+  The design system behind every CoachSteff site and app. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CoachSteff/designed-by-coachsteff/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/designed-by-coachsteff?color=00BFFF&label=release"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/github/license/CoachSteff/designed-by-coachsteff?color=659E2E"></a>
+  <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
+  <a href="https://semver.org"><img alt="Semantic Versioning" src="https://img.shields.io/badge/semver-2.0.0-393939"></a>
+  <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
+  <br>
+  <a href="#approved-contrast-exceptions"><img alt="Contrast: WCAG 2 AA checked" src="https://img.shields.io/badge/contrast-WCAG%202%20AA%20checked-659E2E"></a>
+  <a href="docs/index.html"><img alt="Light and dark" src="https://img.shields.io/badge/themes-light%20%7C%20dark-393939"></a>
+  <a href="tokens/theme.css"><img alt="Tailwind CSS v4" src="https://img.shields.io/badge/Tailwind%20CSS-v4-38BDF8?logo=tailwindcss&logoColor=white"></a>
+  <a href="components/react"><img alt="React 18+" src="https://img.shields.io/badge/React-18%2B-149ECA?logo=react&logoColor=white"></a>
+  <a href="components/react"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-source-3178C6?logo=typescript&logoColor=white"></a>
+  <a href="TRADEMARKS.md"><img alt="Fonts: OFL 1.1" src="https://img.shields.io/badge/fonts-OFL%201.1-393939"></a>
+</p>
+
+The design language behind every CoachSteff site and app, and every new vibe-coded project. This repository is the
+**master**: tokens,
 components and the AI design rules live here, and projects take them from here. Never change a token inside a
 project; change it here and re-sync.
 
@@ -36,7 +65,7 @@ Dark mode is charcoal, not black: `#393939` and `#2B2B2B` with `#474747` cards. 
 Two brand gradients, *organic* (crimson, orange, lime, blue) and *technic* (crimson, purple, blue), appear at most once
 per page.
 
-**Approved contrast exceptions.** White on `#00BFFF`, blue text on light backgrounds, and white on lime, orange and
+<a id="approved-contrast-exceptions"></a>**Approved contrast exceptions.** White on `#00BFFF`, blue text on light backgrounds, and white on lime, orange and
 leaf are below WCAG AA. Steff approved these as brand exceptions on 9 October 2026. `npm run check` reports them
 without failing; every other pairing must pass AA in both modes.
 
@@ -195,6 +224,13 @@ CDN in production for EU privacy reasons. `docs/index.html` shows every class in
 After step 1 the project has `DESIGN_RULES.md`, a `.cursorrules` pointer, and a Design section in `AGENTS.md` or
 `CLAUDE.md`. Start your first prompt with: *"Follow DESIGN_RULES.md."* The rules end with a checklist the agent runs
 before handing a screen over.
+
+## Releases
+
+Versions follow [Semantic Versioning](https://semver.org) and every release is a tag with notes on the
+[releases page](https://github.com/CoachSteff/designed-by-coachsteff/releases). Pin one in a project with `npm i github:CoachSteff/designed-by-coachsteff#v1.1.0`.
+What changed is in [CHANGELOG.md](CHANGELOG.md); how a release is made, and what counts as major, minor or patch, is
+in [RELEASING.md](RELEASING.md).
 
 ## Licence
 

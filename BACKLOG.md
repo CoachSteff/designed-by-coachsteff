@@ -1,8 +1,8 @@
 ---
 title: Backlog — designed-by-coachsteff
 project: designed-by-coachsteff
-next_id: 3
-last_groomed: 2026-12-12
+next_id: 9
+last_groomed: 2026-12-13
 ---
 
 ## Doing
@@ -14,6 +14,36 @@ last_groomed: 2026-12-12
 ## Blocked
 
 ## Done
+### B-003 Breakpoint tokens above 1024 px  `P2`
+- Added: 2026-12-13 · source: CoachSteff.live Studio
+- Done when: `xl` 1280, `wide` 1920 and `ultra` 2400 exist in `tokens/variables.css` and `tokens/theme.css`, documented in DESIGN_RULES and APP_FRAMEWORK; `npm run check` passes.
+- Done: 2026-12-13 · bcfaf32 (PR #1)
+- Released: v1.1.0
+### B-004 Media card, media thumbnail and chart palette  `P2`
+- Added: 2026-12-13 · source: CoachSteff.live Studio
+- Done when: `.media-card`, `.media-thumb`, `.media-grid` in base.css and `MediaCard`/`MediaThumb` in React; `--chart-*` tokens are aliases of brand tokens, gated by `npm run check`; shown in `docs/index.html` light and dark.
+- Done: 2026-12-13 · 47a8ca8 (PR #2)
+- Released: v1.1.0
+### B-005 Open the design system under MIT, keep the brand  `P1`
+- Added: 2026-12-13 · source: Steff (yes to an open licence, 12 Dec; licence holder Steff, signature only on her products, 13 Dec)
+- Done when: repo `CoachSteff/designed-by-coachsteff` is public; `LICENSE` is plain MIT and GitHub detects it; `TRADEMARKS.md` reserves name, logos, mark and signature; the signature rule names Steff's products only; a no-login `npm i github:CoachSteff/designed-by-coachsteff` succeeds.
+- Done: 2026-12-13 · f9617e4, 55330f3
+- Released: v1.1.0
+### B-006 Remove the names of Steff's other apps  `P2`
+- Added: 2026-12-13 · source: Steff
+- Done when: no file in the repo names another of Steff's apps; CoachSteff.live, her website, stays.
+- Done: 2026-12-13 · 30d2813 and the follow-up commit
+- Released: v1.1.0
+### B-007 README logo, website link and badges  `P3`
+- Added: 2026-12-13 · source: Steff
+- Done when: the README opens with the CoachSteff logo (black in light mode, white in dark), a link to https://coachsteff.live and the customary design-system badges.
+- Done: 2026-12-13
+- Released: v1.1.0
+### B-008 Release documentation, version numbers and tags  `P1`
+- Added: 2026-12-13 · source: Steff (from now on, aligned with the backlog)
+- Done when: `RELEASING.md` and `CHANGELOG.md` exist; `package.json` carries the version; tags `v1.0.0` and `v1.1.0` exist with GitHub releases; AGENTS.md points to the release process.
+- Done: 2026-12-13
+- Released: v1.1.0
 ## Dropped
 ### B-001 Add a canvas placement for the "Designed by CoachSteff" signature  `P2`
 - Added: 2026-12-12 · source: Steff (session 261212-tall-cloud), pattern from another CoachSteff app

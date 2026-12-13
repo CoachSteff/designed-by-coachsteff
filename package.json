@@ -1,13 +1,13 @@
 {
   "name": "@coachsteff/designed-by-coachsteff",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Designed by CoachSteff: design tokens, components and AI design rules for every CoachSteff site and app.",
   "author": "Steff Vanhaverbeke",
   "license": "MIT",
   "repository": "github:CoachSteff/designed-by-coachsteff",
   "type": "module",
-  "files": ["LICENSE", "TRADEMARKS.md", "tokens", "components", "assets", "ai-context", "docs", "templates"],
+  "files": ["LICENSE", "TRADEMARKS.md", "CHANGELOG.md", "tokens", "components", "assets", "ai-context", "docs", "templates"],
   "exports": {
     "./react": "./components/react/index.ts",
     "./tokens/*": "./tokens/*",

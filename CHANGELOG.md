@@ -1,0 +1,43 @@
+# Changelog
+
+Everything that ships in the design system, newest first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org).
+How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its backlog item.
+
+## [Unreleased]
+
+## [1.1.0] - 2026-12-13
+
+### Added
+
+- Breakpoint tokens above 1024 px: `xl` 1280, `wide` 1920, `ultra` 2400. Wide screens gain a column instead of
+  stretching one (B-003).
+- Media card, media thumbnail (square and row) and media grid, in plain CSS and React (`MediaCard`, `MediaThumb`),
+  and a chart palette (`--chart-1` to `--chart-8` plus grid, axis and label), every value an alias of a brand token
+  (B-004).
+- MIT licence for the code and documentation, and `TRADEMARKS.md`, which keeps the CoachSteff name, logos and the
+  "Designed by CoachSteff" signature reserved. The repository is public (B-005).
+- Release process, this changelog and version tags (B-008).
+- The CoachSteff logo, a link to CoachSteff.live and badges at the top of the README (B-007).
+
+### Changed
+
+- The signature rule applies to Steff's own products only; anyone else building on the system leaves it out (B-005).
+- The design system moved from `CS-Workx/ui-design-system` to `CoachSteff/designed-by-coachsteff`; the package is now
+  `@coachsteff/designed-by-coachsteff` (B-005).
+
+### Removed
+
+- Names of Steff's other apps from the README, the AI rules, the templates and code comments (B-006).
+
+## [1.0.0] - 2026-12-13
+
+### Added
+
+- The Designed by CoachSteff design system: tokens for colour, type, space, radii, shadows, motion and the app layer;
+  Tailwind v4 theme and v3 preset; React components and the same pieces in plain CSS; the AI design rules and the app
+  framework; four app templates; the live style guide; the token and contrast check; the status bar signature.
+
+[Unreleased]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/CoachSteff/designed-by-coachsteff/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/CoachSteff/designed-by-coachsteff/releases/tag/v1.0.0
