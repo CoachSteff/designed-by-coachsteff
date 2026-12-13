@@ -6,6 +6,11 @@ How a release is made: [RELEASING.md](RELEASING.md). Each line ends with its bac
 
 ## [Unreleased]
 
+### Added
+
+- A GitHub Action runs `npm run check` on every pull request and every push to `main`, with a status badge in the
+  README (B-011).
+
 ## [1.1.1] - 2026-12-13
 
 ### Changed
